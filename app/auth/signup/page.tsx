@@ -80,10 +80,14 @@ export default function SignUpPage() {
         );
       }
 
-      console.log("[v0] Step 3: Starting signup for email:", email);
+      // Supabase stores emails lowercased; normalize so the session check
+      // below can't fail on typed capitalization or a pasted trailing space
+      const normalizedEmail = email.trim().toLowerCase();
+
+      console.log("[v0] Step 3: Starting signup for email:", normalizedEmail);
 
       const { data, error } = await supabase.auth.signUp({
-        email,
+        email: normalizedEmail,
         password,
         options: {
           emailRedirectTo: process.env.NEXT_PUBLIC_SITE_URL
@@ -134,9 +138,9 @@ export default function SignUpPage() {
         throw new Error("Session creation failed. Please try signing in.");
       }
 
-      if (session.user.email !== email) {
+      if (session.user.email?.toLowerCase() !== normalizedEmail) {
         console.error("[v0] Session email mismatch after signup!", {
-          expectedEmail: email,
+          expectedEmail: normalizedEmail,
           sessionEmail: session.user.email,
         });
         throw new Error("Session verification failed. Please try signing in.");
