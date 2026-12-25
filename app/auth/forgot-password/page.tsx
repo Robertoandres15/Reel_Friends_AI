@@ -34,9 +34,15 @@ export default function ForgotPasswordPage() {
         process.env.NEXT_PUBLIC_RESET_PASSWORD_URL ||
         "http://localhost:3000/auth/reset-password";
 
-      const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: redirectUrl,
-      });
+      // Same normalization as login and signup
+      const normalizedEmail = email.trim().toLowerCase();
+
+      const { error } = await supabase.auth.resetPasswordForEmail(
+        normalizedEmail,
+        {
+          redirectTo: redirectUrl,
+        },
+      );
 
       if (error) throw error;
       setSuccess(true);
