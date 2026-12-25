@@ -12,6 +12,9 @@ import { useEffect, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
 
+const INVALID_LINK_MESSAGE =
+  "This reset link is invalid or has expired. Please request a new one.";
+
 export default function ResetPasswordPage() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -27,6 +30,35 @@ export default function ResetPasswordPage() {
       try {
         const { createClient } = await import("@/lib/supabase/client");
         const client = createClient();
+
+        // Links requested in the native app carry the session in the URL hash.
+        // The web client only accepts PKCE links and ignores these, so apply
+        // the session here. Otherwise the update would fail, or change the
+        // password of whichever account is already signed in.
+        const params = new URLSearchParams(window.location.hash.slice(1));
+        const accessToken = params.get("access_token");
+        const refreshToken = params.get("refresh_token");
+
+        if (params.get("type") === "recovery" && accessToken && refreshToken) {
+          const { error } = await client.auth.setSession({
+            access_token: accessToken,
+            refresh_token: refreshToken,
+          });
+          // Don't leave the tokens in the address bar or history.
+          window.history.replaceState(
+            window.history.state,
+            "",
+            window.location.pathname,
+          );
+          if (error) {
+            setError(INVALID_LINK_MESSAGE);
+            return;
+          }
+        } else if (params.get("error")) {
+          setError(INVALID_LINK_MESSAGE);
+          return;
+        }
+
         setSupabase(client);
       } catch (error) {
         console.error("[v0] Failed to initialize Supabase client:", error);
@@ -37,9 +69,9 @@ export default function ResetPasswordPage() {
   }, []);
 
   const handleResetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
     if (!supabase) return;
     console.log("[v0] Supabase client initialized");
-    e.preventDefault();
     setError(null);
 
     if (!password || !confirmPassword) {

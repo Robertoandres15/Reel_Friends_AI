@@ -1,6 +1,8 @@
 "use client";
 
 import type React from "react";
+import { Capacitor } from "@capacitor/core";
+import { API_BASE_URL } from "@/lib/capacitor";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,9 +32,14 @@ export default function ForgotPasswordPage() {
     setError(null);
 
     try {
+      // The link is opened from an email, so in the native app it must point to
+      // the public site: window.location is capacitor://localhost there.
+      const siteUrl = Capacitor.isNativePlatform()
+        ? API_BASE_URL
+        : window.location.origin;
       const redirectUrl =
         process.env.NEXT_PUBLIC_RESET_PASSWORD_URL ||
-        "http://localhost:3000/auth/reset-password";
+        `${siteUrl}/auth/reset-password`;
 
       // Same normalization as login and signup
       const normalizedEmail = email.trim().toLowerCase();
