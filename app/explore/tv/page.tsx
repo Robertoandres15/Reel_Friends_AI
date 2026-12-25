@@ -5,11 +5,12 @@ import { useSearchParams, useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { ArrowLeft, Star, Calendar, Tv, Share2 } from "lucide-react"
+import { ArrowLeft, Star, Calendar, Tv } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { useToast } from "@/hooks/use-toast"
 import { ListSelector } from "@/components/list-selector"
+import { ShareButton } from "@/components/share-button"
 
 interface TVDetails {
   id: number
@@ -183,7 +184,8 @@ export default function TVDetailPage() {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => router.back()}
+            // Someone opening a shared link has no page to go back to.
+            onClick={() => (window.history.length > 1 ? router.back() : router.push("/explore"))}
             className="border-white/20 text-white hover:bg-white/10 bg-black/20 backdrop-blur-sm"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
@@ -244,10 +246,7 @@ export default function TVDetailPage() {
                   }}
                   actionType="recommendations"
                 />
-                <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 bg-transparent">
-                  <Share2 className="h-4 w-4 mr-2" />
-                  Share
-                </Button>
+                <ShareButton type="tv" id={tvShow.id} title={tvShow.name} />
               </div>
             </div>
 
