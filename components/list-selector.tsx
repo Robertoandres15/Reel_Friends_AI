@@ -135,7 +135,7 @@ export function ListSelector({ mediaItem, actionType, onSuccess }: ListSelectorP
               )}
             </div>
           ),
-          className: "border-green-500/20 bg-green-950/50",
+          className: "border-green-500/20 bg-green-950",
         })
 
         setIsDialogOpen(false)

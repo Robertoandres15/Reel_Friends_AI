@@ -1,6 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+// Movie and TV pages are public so shared links work without an account.
+const PUBLIC_TITLE_PATHS = ["/explore/movie", "/explore/tv"];
+
 export async function middleware(request: NextRequest) {
   // Skip middleware for static files, API routes, and auth pages
   if (
@@ -15,6 +18,8 @@ export async function middleware(request: NextRequest) {
   ) {
     return NextResponse.next();
   }
+
+  const isPublicTitle = PUBLIC_TITLE_PATHS.includes(request.nextUrl.pathname);
 
   let supabaseResponse = NextResponse.next({
     request,
@@ -49,6 +54,7 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   // If there's an error (like user_not_found), clear auth cookies and redirect to login
+  // (public title pages still load, just signed out)
   if (error && error.message !== "Auth session missing!") {
     console.log("[v0] Auth error in middleware:", error.message);
 
@@ -56,7 +62,9 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
 
     url.pathname = "/auth/login";
-    const response = NextResponse.redirect(url);
+    const response = isPublicTitle
+      ? NextResponse.next({ request })
+      : NextResponse.redirect(url);
 
     // Clear all Supabase auth cookies
     const cookiesToClear = request.cookies
@@ -75,6 +83,7 @@ export async function middleware(request: NextRequest) {
 
   if (
     !user &&
+    !isPublicTitle &&
     !request.nextUrl.pathname.startsWith("/login") &&
     !request.nextUrl.pathname.startsWith("/auth") &&
     !request.nextUrl.pathname.startsWith("/signup") &&

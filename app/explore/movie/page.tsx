@@ -188,7 +188,8 @@ export default function MovieDetailPage() {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => router.back()}
+            // Someone opening a shared link has no page to go back to.
+            onClick={() => (window.history.length > 1 ? router.back() : router.push("/explore"))}
             className="border-white/20 text-white hover:bg-white/10 bg-black/20 backdrop-blur-sm"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
