@@ -456,7 +456,7 @@ export default function ListsPage() {
   }
 
   const getItemRoute = (item: ListItem) => {
-    return `/explore/${item.media_type}/${item.tmdb_id}`
+    return `/explore/${item.media_type}?id=${item.tmdb_id}`
   }
 
   const wishlists = lists.filter((list) => list.type === "wishlist")
