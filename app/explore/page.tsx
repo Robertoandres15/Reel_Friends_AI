@@ -1774,7 +1774,7 @@ export default function ExplorePage() {
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                       {worksToShow.map((work) => (
-                        <Link key={work.id} href={`/explore/${getMediaType(work)}/${work.id}`} className="group">
+                        <Link key={work.id} href={`/explore/${getMediaType(work)}?id=${work.id}`} className="group">
                           <Card className="bg-slate-700/60 border-slate-600 hover:bg-slate-600/60 transition-colors">
                             <CardContent className="p-2">
                               <div className="aspect-[2/3] mb-2 rounded overflow-hidden bg-slate-800">
@@ -1826,7 +1826,7 @@ export default function ExplorePage() {
                   className="bg-slate-800/80 border-slate-600 backdrop-blur-sm hover:bg-slate-700/80 transition-colors group"
                 >
                   <CardContent className="p-0">
-                    <Link href={`/explore/${getMediaType(item)}/${item.id}`}>
+                    <Link href={`/explore/${getMediaType(item)}?id=${item.id}`}>
                       <div className="relative aspect-[2/3] overflow-hidden rounded-t-lg">
                         <Image
                           src={getPosterUrl(item.poster_path) || "/placeholder.svg"}

@@ -38,10 +38,14 @@ export default function LoginPage() {
 
       const supabase = createClient();
 
-      console.log("[v0] Attempting login for:", email);
+      // Supabase stores emails lowercased; normalize so the session check
+      // below can't fail on typed capitalization or a pasted trailing space
+      const normalizedEmail = email.trim().toLowerCase();
+
+      console.log("[v0] Attempting login for:", normalizedEmail);
 
       const { data, error } = await supabase.auth.signInWithPassword({
-        email,
+        email: normalizedEmail,
         password,
         options: {
           emailRedirectTo:
@@ -65,9 +69,9 @@ export default function LoginPage() {
         data: { session },
       } = await supabase.auth.getSession();
 
-      if (!session || session.user.email !== email) {
+      if (!session || session.user.email?.toLowerCase() !== normalizedEmail) {
         console.error("[v0] Session mismatch after login!", {
-          expectedEmail: email,
+          expectedEmail: normalizedEmail,
           sessionEmail: session?.user.email,
         });
         throw new Error("Session verification failed. Please try again.");
@@ -75,7 +79,7 @@ export default function LoginPage() {
 
       console.log("[v0] Session verified for correct user");
 
-      localStorage.setItem("reel-friends-current-user-email", email);
+      localStorage.setItem("reel-friends-current-user-email", normalizedEmail);
 
       router.push("/feed");
     } catch (error: unknown) {
