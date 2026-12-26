@@ -142,7 +142,7 @@ function DayOne({ data }: { data: StartResponse }) {
         ) : page.more || enough ? (
           <LoadingState label="Finding more" />
         ) : (
-          <MessageState title="That’s all the popular ones" action={<Button look="lamp" onClick={() => router.push("/everything")}>Search for a title</Button>}>
+          <MessageState title="That’s all the popular ones" action={<Button look="lamp" onClick={() => router.push("/search")}>Search for a title</Button>}>
             {savedLine(saved.length)}
           </MessageState>
         )}

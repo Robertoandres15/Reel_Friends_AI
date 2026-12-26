@@ -358,7 +358,7 @@ function CaughtUp({ data, reload }: { data: NowResponse; reload: () => void }) {
       action={
         <>
           <Button asChild look="lamp">
-            <Link href="/everything?sort=popular">Find a title</Link>
+            <Link href="/search">Find a title</Link>
           </Button>
           <Button asChild look="plain" size="sm">
             <Link href="/friends">{data.friendCount === 0 ? "Add a friend" : "See your friends"}</Link>
