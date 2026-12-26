@@ -8,6 +8,8 @@ import { listLine, nextLine } from "@/lib/lists/words"
 import { addToList, removeItem } from "@/lib/title/change"
 import { testDb } from "./test-db"
 
+const held = vi.hoisted(() => ({ db: null as unknown }))
+vi.mock("@/lib/supabase/admin", () => ({ requireAdminClient: () => held.db, createAdminClient: () => held.db }))
 const id = (n: number) => `00000000-0000-4000-8000-00000000000${n}`
 const [me, maya, dev, stranger] = [1, 2, 3, 4].map(id)
 const film = (n: number) => ({ tmdb_id: n, media_type: "movie" as const, title: `Film ${n}`, poster_path: null, release_date: "2026-01-10" })
@@ -42,6 +44,7 @@ describe("lists", () => {
   beforeAll(async () => {
     test = await testDb()
     db = test.db
+    held.db = db
     for (const [person, name] of [[me, "Ana"], [maya, "Maya"], [dev, "Dev"], [stranger, "Stranger"]])
       await test.pg.query("insert into auth.users(id, raw_user_meta_data) values ($1, $2)", [person, JSON.stringify({ username: name.toLowerCase(), display_name: name })])
     for (const [a, b, status] of [[me, maya, "accepted"], [dev, me, "accepted"], [stranger, me, "pending"]])

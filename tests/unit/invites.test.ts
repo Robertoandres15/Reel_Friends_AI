@@ -10,6 +10,8 @@ import { testDb } from "./test-db"
 vi.mock("next/cache", () => ({ unstable_cache: (run: unknown) => run }))
 vi.mock("@/lib/titles", async (original) => ({ ...(await original<object>()), titleDetails: async () => ({ facts: null, inTheaters: false, art: { kind: "poster", src: null, background: "#090B0E" } }) }))
 
+const held = vi.hoisted(() => ({ db: null as unknown }))
+vi.mock("@/lib/supabase/admin", () => ({ requireAdminClient: () => held.db, createAdminClient: () => held.db }))
 const PEOPLE = ["Ana", "Priya", "Dev"] as const
 type Name = (typeof PEOPLE)[number]
 const id = (name: Name) => `00000000-0000-4000-8000-00000000000${PEOPLE.indexOf(name) + 1}`
@@ -17,6 +19,7 @@ const id = (name: Name) => `00000000-0000-4000-8000-00000000000${PEOPLE.indexOf(
 let test: Awaited<ReturnType<typeof testDb>>
 beforeAll(async () => {
   test = await testDb()
+  held.db = test.db
   for (const name of PEOPLE)
     await test.pg.query("insert into auth.users(id, raw_user_meta_data) values ($1, $2)", [id(name), JSON.stringify({ username: name.toLowerCase(), display_name: name })])
 }, 30_000)

@@ -18,7 +18,7 @@ export type ListsResponse = { me: Friend; matches: number; lists: ListCard[] }
 
 export type ListItem = Title & { itemId: string; note: string | null; addedAt: string }
 
-export type ListComment = { id: string; person: Friend; text: string; at: string; canDelete: boolean }
+export type ListComment = { id: string; person: Friend; text: string; at: string; mine: boolean; canDelete: boolean }
 
 /** One open list. */
 export type ListPage = ListInfo & {

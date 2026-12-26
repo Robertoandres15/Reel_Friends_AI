@@ -48,6 +48,8 @@ it("leaves no row anywhere that points to them, and everyone else as they were",
     for (const person of [ANA, MAYA]) await all("insert into social_signals(user_id, target_type, target_id, signal_type, content) values ($1, 'list', $2, 'comment', 'Hi')", [person, list])
   }
   await all("insert into notifications(user_id, from_user_id, type, title, message) values ($1, $2, 'list_like', 'a', 'a'), ($2, $1, 'list_like', 'b', 'b'), ($1, $3, 'list_like', 'c', 'c')", [MAYA, ANA, DEV])
+  await all("insert into reports(reporter_id, reported_id, kind, reason) values ($1, $2, 'person', 'spam'), ($2, $1, 'person', 'spam')", [ANA, DEV])
+  await all("insert into blocks(blocker_id, blocked_id) values ($1, $2), ($2, $1), ($2, $3)", [ANA, DEV, MAYA])
   await all("insert into invites(code, sender_id, accepted_by, accepted_at) values ('aaaaaaaaaa', $1, null, null), ('bbbbbbbbbb', $2, $1, now())", [ANA, MAYA])
   const party = await group("Fern", MAYA, [[ANA, "accepted"], [MAYA, "accepted"], [DEV, "accepted"]])
   for (const person of [ANA, MAYA]) await all("insert into episode_progress(watch_party_id, user_id, season_number, episode_number) values ($1, $2, 1, 1)", [party, person])
@@ -66,7 +68,9 @@ it("leaves no row anywhere that points to them, and everyone else as they were",
   expect(await all("select user_id, target_id from social_signals")).toEqual([{ user_id: MAYA, target_id: his }])
   expect(await all("select title from notifications")).toEqual([{ title: "c" }])
   expect(await count("invites where accepted_at is not null")).toBe(1)
-  expect(await all("select user_id from episode_progress")).toEqual([{ user_id: MAYA }])
+  expect(await all("select user_id from episode_progress")).toEqual([{ user_id: MAYA }])  // The report they sent stays, without their name. The one about them goes.
+  expect(await all("select reporter_id, reported_id from reports")).toEqual([{ reporter_id: null, reported_id: DEV }])
+  expect(await count("blocks")).toBe(1)
 })
 
 it("hands on group matches, and ends the ones with one person left", async () => {

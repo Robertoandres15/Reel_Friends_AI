@@ -5,7 +5,7 @@ import { Button, focusRing } from "@/components/castd/button"
 import { Person } from "@/components/castd/person"
 import { Sheet } from "@/components/castd/sheet"
 import { useOnline } from "@/components/castd/states"
-import { COMMENT_MAX, type ListPage } from "@/lib/lists/types"
+import { COMMENT_MAX, type ListComment, type ListPage } from "@/lib/lists/types"
 import { names } from "@/lib/matches/words"
 import { cn } from "@/lib/utils"
 
@@ -16,13 +16,14 @@ type Props = {
   /** Resolves to true once it is posted. */
   onSend: (text: string) => Promise<boolean>
   onDelete: (commentId: string) => void
+  onReport: (comment: ListComment) => void
   onClose: () => void
 }
 
 const dayOf = (at: string) => new Date(at).toLocaleDateString(undefined, { month: "short", day: "numeric" })
 
 /** Who liked the list, and what people said, oldest first. */
-export function CommentsSheet({ list, busy, problem, onSend, onDelete, onClose }: Props) {
+export function CommentsSheet({ list, busy, problem, onSend, onDelete, onReport, onClose }: Props) {
   const online = useOnline()
   const [text, setText] = useState("")
   const [deleting, setDeleting] = useState<string | null>(null)
@@ -45,6 +46,16 @@ export function CommentsSheet({ list, busy, problem, onSend, onDelete, onClose }
                   {comment.person.name}, {dayOf(comment.at)}
                 </p>
                 <p className="break-words text-[18px] leading-[1.35]">{comment.text}</p>
+                {!comment.mine && (
+                  <button
+                    type="button"
+                    aria-label={`Report or block ${comment.person.name}`}
+                    onClick={() => onReport(comment)}
+                    className={cn("-mb-2 h-11 rounded-sm text-[16px] text-soft underline underline-offset-4", focusRing, "focus-visible:-outline-offset-2")}
+                  >
+                    Report or block
+                  </button>
+                )}
               </div>
               {comment.canDelete && (
                 <button

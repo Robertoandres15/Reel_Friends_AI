@@ -11,6 +11,7 @@ import { ErrorState, LoadingState, MessageState, OfflineNotice, useOnline } from
 import { RoundButton, TopButtons } from "@/components/castd/top-buttons"
 import { HOUSE_ART, SignedOutError, titleHref } from "@/components/now/api"
 import { useLoad } from "@/components/now/use-now"
+import { SafetySheet, type SafetyTarget } from "@/components/safety/safety-sheet"
 import type { ListItem, ListPage } from "@/lib/lists/types"
 import { listLine } from "@/lib/lists/words"
 import { names } from "@/lib/matches/words"
@@ -62,6 +63,7 @@ function OpenList({ first, talk }: { first: ListPage; talk: boolean }) {
   const online = useOnline()
   const [list, setList] = useState(first)
   const [sheet, setSheet] = useState<"comments" | "share" | "edit" | null>(talk ? "comments" : null)
+  const [safety, setSafety] = useState<SafetyTarget | null>(null)
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
   const [notice, setNotice] = useState<{ text: string; removed?: ListItem } | null>(null)
@@ -101,6 +103,13 @@ function OpenList({ first, talk }: { first: ListPage; talk: boolean }) {
       setNotice({ text: `Sent to ${names(people)}.` })
     })
 
+  /** Their list closes to me. On mine, only what they wrote goes. */
+  const blocked = async (person: string) => {
+    if (person === list.owner.id) return router.replace("/friends")
+    await run(getList(list.id), (now) => now !== "missing" && setList(now))
+    setSafety(null)
+  }
+
   const { mine, items } = list
   const words = notice?.text ?? (sheet ? null : problem)
 
@@ -109,6 +118,7 @@ function OpenList({ first, talk }: { first: ListPage; talk: boolean }) {
       <TopButtons home="/lists">
         {mine && list.isPublic && <RoundButton icon="share" label="Share list" onClick={() => open("share")} />}
         {mine && <RoundButton icon="more" label="Edit list" onClick={() => open("edit")} />}
+        {!mine && <RoundButton icon="more" label="Report or block" onClick={() => setSafety({ person: list.owner, subject: { kind: "list", id: list.id } })} />}
       </TopButtons>
       <OfflineNotice />
       <main className="flex flex-1 flex-col px-6 pb-[var(--safe-bottom)] pt-4">
@@ -167,16 +177,18 @@ function OpenList({ first, talk }: { first: ListPage; talk: boolean }) {
           </Button>
         )}
       </main>
-      {sheet === "comments" && (
+      {sheet === "comments" && !safety && (
         <CommentsSheet
           list={list}
           busy={busy}
           problem={problem}
           onSend={(text) => run(addComment(list.id, text), setList)}
           onDelete={(commentId) => run(removeComment(list.id, commentId), setList)}
+          onReport={(comment) => setSafety({ person: comment.person, subject: { kind: "comment", id: comment.id } })}
           onClose={() => open(null)}
         />
       )}
+      {safety && <SafetySheet {...safety} onBlocked={() => blocked(safety.person.id)} onClose={() => setSafety(null)} />}
       {sheet === "share" && <ShareSheet name={list.name} friends={list.friends} busy={busy} problem={problem} onSend={share} onClose={() => open(null)} />}
       {sheet === "edit" && (
         <ListFormSheet

@@ -1,6 +1,7 @@
 import { randomInt } from "node:crypto"
 import type { SupabaseClient } from "@supabase/supabase-js"
 import { must, toFriend, type UserRow } from "@/lib/now/load"
+import { BLOCKED } from "@/lib/safety/server"
 import type { AcceptResponse, InviteOutcome, InvitePreview } from "./types"
 
 const DAY = 86_400_000
@@ -47,7 +48,10 @@ export async function previewInvite(admin: SupabaseClient, code: string): Promis
 type Accepted = { sender: string | null; outcome: InviteOutcome | "unknown"; changed: boolean }
 
 export async function acceptInvite(admin: SupabaseClient, me: string, code: string): Promise<AcceptResponse | null> {
-  const [{ sender, outcome, changed }] = must<Accepted[]>(await admin.rpc("accept_invite", { p_me: me, p_code: code }))
+  const result = await admin.rpc("accept_invite", { p_me: me, p_code: code })
+  // One of us blocked the other. Said the same way as a link that doesn't exist.
+  if (result.error?.code === BLOCKED) return null
+  const [{ sender, outcome, changed }] = must<Accepted[]>(result)
   if (!sender || outcome === "unknown") return null
   const [from, mine] = await Promise.all([person(admin, sender), person(admin, me)])
   if (changed) {

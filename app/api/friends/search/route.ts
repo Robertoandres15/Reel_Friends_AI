@@ -1,4 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
+import { blockedWith } from "@/lib/safety/server"
+import { requireAdminClient } from "@/lib/supabase/admin"
 import { createClient } from "@/lib/supabase/server"
 
 export const dynamic = "force-dynamic"
@@ -22,7 +24,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Search for users by username, display_name, or phone_number, excluding current user
-    const { data: users, error } = await supabase
+    const { data: found, error } = await supabase
       .from("users")
       .select("id, username, display_name, bio, avatar_url, phone_number")
       .or(`username.ilike.%${query}%,display_name.ilike.%${query}%,phone_number.ilike.%${query}%`)
@@ -33,6 +35,9 @@ export async function GET(request: NextRequest) {
       console.error("Search users error:", error)
       return NextResponse.json({ error: "Failed to search users" }, { status: 500 })
     }
+
+    const blocked = await blockedWith(requireAdminClient(), user.id)
+    const users = found?.filter((each) => !blocked.has(each.id))
 
     // Get friendship status for each user
     const userIds = users?.map((u) => u.id) || []

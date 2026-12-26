@@ -30,8 +30,8 @@ const lists = (change: Partial<ListCard> = {}) => [
 const open = (change: Partial<ListPage> = {}): ListPage => ({
   id: "a", name: "Scary, but make it funny", type: "wishlist", isPublic: true, description: null, owner: you, mine: true, items: scary, liked: false, likedBy: [maya, jo],
   comments: [
-    { id: "c1", person: maya, text: "Adding all of these.", at: "2026-01-11T10:00:00Z", canDelete: true },
-    { id: "c2", person: dev, text: "Fern is NOT funny", at: "2026-01-12T10:00:00Z", canDelete: true },
+    { id: "c1", person: maya, text: "Adding all of these.", at: "2026-01-11T10:00:00Z", mine: false, canDelete: true },
+    { id: "c2", person: dev, text: "Fern is NOT funny", at: "2026-01-12T10:00:00Z", mine: false, canDelete: true },
   ],
   friends: [dev, jo, maya], ...change,
 })
@@ -63,7 +63,7 @@ async function start(page: Page, path: string, { cards = lists(), list = open() 
     const next: Record<string, () => Partial<ListPage>> = {
       "PATCH /api/list": () => ({ name: body.name, isPublic: body.isPublic }),
       "PUT /api/list/like": () => ({ liked: body.liked, likedBy: body.liked ? [...now.likedBy, you] : now.likedBy.filter((each) => each.id !== you.id) }),
-      "POST /api/list/comment": () => ({ comments: [...now.comments, { id: "new", person: you, text: body.text, at: "2026-01-13T10:00:00Z", canDelete: true }] }),
+      "POST /api/list/comment": () => ({ comments: [...now.comments, { id: "new", person: you, text: body.text, at: "2026-01-13T10:00:00Z", mine: true, canDelete: true }] }),
       "DELETE /api/list/comment": () => ({ comments: now.comments.filter((each) => each.id !== body.commentId) }),
       "DELETE /api/list/item": () => ({ items: now.items.filter((each) => each.itemId !== body.itemId) }),
       "POST /api/list/item": () => ({ items: scary }),
@@ -209,6 +209,71 @@ test("comments open from Lists, and can be added and deleted", async ({ page }) 
   await expect(sheet.getByText("Fern is NOT funny")).toHaveCount(0)
   await page.keyboard.press("Escape")
   await expect(button(page, "2 comments")).toBeVisible()
+})
+
+/** Stands in for the report and block endpoints. */
+async function safety(page: Page) {
+  const calls: { method: string; path: string; body: unknown }[] = []
+  const state = { broken: false, calls }
+  await page.route("**/api/safety/*", (route) => {
+    const request = route.request()
+    calls.push({ method: request.method(), path: new URL(request.url()).pathname, body: request.postDataJSON() })
+    return route.fulfill({ status: state.broken ? 500 : 200, json: { ok: true } })
+  })
+  return state
+}
+
+test("a comment can be reported, and its writer blocked", async ({ page }) => {
+  const server = await start(page, "/lists/detail?id=a")
+  const sent = await safety(page)
+  await button(page, "2 comments").click()
+  const sheet = page.getByRole("dialog")
+  await expect(sheet.getByRole("button", { name: "Report or block Maya" })).toBeVisible()
+  await settle(page)
+  await shot(page, "safety-comments")
+  await sheet.getByRole("button", { name: "Report or block Dev" }).click()
+  await sheet.getByRole("button", { name: "Report this comment" }).click()
+  await expect(sheet.getByRole("button", { name: "Send report" })).toBeDisabled()
+  await sheet.getByLabel("Bullying or harassment").check()
+  await shot(page, "safety-report")
+  sent.broken = true
+  await sheet.getByRole("button", { name: "Send report" }).click()
+  await expect(sheet.getByText("That didn’t go through. Try again.")).toBeVisible()
+  sent.broken = false
+  await sheet.getByRole("button", { name: "Send report" }).click()
+  await expect(sheet.getByText(/We’ll look into it/)).toBeVisible()
+  expect(sent.calls.at(-1)).toEqual({ method: "POST", path: "/api/safety/report", body: { kind: "comment", id: "c2", reason: "harassment" } })
+  await sheet.getByRole("button", { name: "Block Dev too" }).click()
+  await shot(page, "safety-block")
+  server.list = open({ comments: open().comments.slice(0, 1) })
+  await sheet.getByRole("button", { name: "Block", exact: true }).click()
+  await expect(page.getByRole("heading", { name: "Likes and comments" })).toBeVisible()
+  await expect(sheet.getByText("Fern is NOT funny")).toHaveCount(0)
+  expect(sent.calls.at(-1)).toEqual({ method: "POST", path: "/api/safety/block", body: { person: "dev" } })
+})
+
+test("a friend's list can be reported, and blocking them leaves it", async ({ page }) => {
+  await start(page, "/lists/detail?id=a", { list: open({ mine: false, owner: maya, friends: [] }) })
+  const sent = await safety(page)
+  await bigTargets(page)
+  await button(page, "Report or block").click()
+  await expect(button(page, "Report this list")).toBeVisible()
+  await button(page, "Block Maya").click()
+  await button(page, "Block").click()
+  await page.waitForURL("**/friends")
+  expect(sent.calls).toEqual([{ method: "POST", path: "/api/safety/block", body: { person: "maya" } }])
+})
+
+test("the report panel fits a small phone with a very long name", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await start(page, "/lists/detail?id=a", { list: open({ mine: false, owner: { ...maya, name: LONG }, friends: [] }), iphone: false })
+  await button(page, "Report or block").click()
+  await button(page, "Report this list").click()
+  await page.getByLabel("Something else").check()
+  await button(page, "Send report").scrollIntoViewIfNeeded()
+  await expect(button(page, "Send report")).toBeInViewport()
+  await shot(page, "safety-small")
+  await fits(page, 320)
 })
 
 test("editing, sharing and deleting my list", async ({ page }) => {
