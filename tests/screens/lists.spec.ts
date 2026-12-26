@@ -256,7 +256,7 @@ test("a private or deleted list says so, and an empty one offers titles", async 
   await expect(heading(page, "We can’t find that list")).toBeVisible()
   await page.unroute((url) => url.pathname === "/api/list")
   await start(page, "/lists/detail?id=a", { list: open({ items: [], comments: [], likedBy: [] }) })
-  await expect(page.getByRole("link", { name: "Add titles" })).toHaveAttribute("href", "/everything")
+  await expect(page.getByRole("link", { name: "Add titles" })).toHaveAttribute("href", "/search")
 })
 
 for (const [width, height] of [[375, 667], [393, 852], [768, 1024], [1440, 900]]) {

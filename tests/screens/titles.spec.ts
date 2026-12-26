@@ -248,10 +248,64 @@ test("nothing found, and a failed search can be retried", async ({ page }) => {
   await shot(page, "search-empty")
 })
 
-test("the old Explore address opens Everything", async ({ page }) => {
+test("the old Explore address opens Search", async ({ page }) => {
   await openEverything(page, { path: "/explore" })
-  await expect(page).toHaveURL(/\/everything$/)
+  await expect(page).toHaveURL(/\/search$/)
 })
+
+const me = (page: Page, matches = 3) => page.route("**/api/me", (route) => route.fulfill({ json: { me: person("You"), matches, unread: 0, requests: 0 } }))
+
+test("Search is in the menu, and has titles to browse before typing", async ({ page }) => {
+  await me(page)
+  const asked = await openEverything(page)
+  await page.getByRole("link", { name: "Search", exact: true }).click()
+  await expect(page).toHaveURL(/\/search$/)
+  await expect(page.getByRole("link", { name: "Search", exact: true })).toHaveAttribute("aria-current", "page")
+  for (const name of ["Popular movies", "Popular series", "In theaters now", "Genres"]) await expect(page.getByRole("heading", { name })).toBeVisible()
+  expect([...asked].sort()).toEqual(["type=movie", "type=tv", "when=theaters"])
+  await settle(page)
+  await shot(page, "discover")
+
+  await page.getByRole("link", { name: "See all: Popular series" }).click()
+  await expect(page.getByRole("heading", { name: "Series", exact: true })).toBeVisible()
+  await page.goBack()
+  await page.getByRole("link", { name: "Horror" }).click()
+  await expect(page.getByRole("heading", { name: "Horror", exact: true })).toBeVisible()
+  await field(page).fill("fern")
+  await expect(page.getByRole("heading", { name: "Results for “fern”" })).toBeVisible()
+  await expect(page).toHaveURL(/\/search\?q=fern$/)
+  await button(page, "Clear search").click()
+  await expect(page.getByRole("heading", { name: "Popular movies" })).toBeVisible()
+})
+
+test("one row that fails leaves the others, and can be retried", async ({ page }) => {
+  let broken = true
+  await me(page)
+  await openEverything(page, { path: "/search", answer: (route, params) => (broken && params.get("type") === "tv" ? route.fulfill({ status: 500, json: {} }) : route.fulfill({ json: { titles: params.get("when") ? [] : titles(40), people: [], page: 1, more: false } })) })
+  await expect(page.getByText("These didn’t load.")).toHaveCount(1)
+  await expect(page.getByRole("heading", { name: "In theaters now" })).toHaveCount(0)
+  await shot(page, "discover-failed")
+  broken = false
+  await button(page, "Try again: Popular series").click()
+  await expect(page.getByText("These didn’t load.")).toHaveCount(0)
+})
+
+for (const [width, height] of [[320, 568], [375, 667], [768, 1024], [1440, 900]]) {
+  test(`the menu and Search fit ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await me(page, 12)
+    await openEverything(page, { path: "/search", iphone: false })
+    await expect(page.getByRole("link", { name: "Matches, 12 waiting" })).toBeVisible()
+    await fits(page, width)
+    const boxes = await page.getByRole("navigation", { name: "Main" }).getByRole("link").evaluateAll((links) => links.map((link) => link.getBoundingClientRect()).filter((box) => box.width).map(({ left, right, width: w, height: h }) => ({ left, right, w, h })))
+    for (const [i, box] of boxes.entries()) {
+      expect(Math.min(box.w, box.h)).toBeGreaterThanOrEqual(44)
+      expect(box.right).toBeLessThanOrEqual(width)
+      if (i) expect(box.left).toBeGreaterThanOrEqual(boxes[i - 1].right)
+    }
+    await shot(page, `discover-${width}`)
+  })
+}
 
 for (const [width, height] of [[375, 667], [393, 852], [768, 1024], [1440, 900]]) {
   test(`Everything and search fit ${width}x${height}`, async ({ page }) => {

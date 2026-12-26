@@ -11,6 +11,7 @@ const links = [
   { href: "/now", label: "Now" },
   { href: "/matches", label: "Matches" },
   { href: "/lists", label: "Lists" },
+  { href: "/search", label: "Search" },
 ]
 
 type Props = {
@@ -28,7 +29,7 @@ export function TopNav({ matches = 0, section, me, ink }: Props) {
   const path = section ?? pathname
 
   return (
-    <nav aria-label="Main" className={cn("relative z-20 flex items-center gap-6 pl-gutter pr-3.5 pt-[var(--safe-top)] lg:gap-[34px] lg:pb-7 lg:pr-[calc(var(--gutter)-7px)] lg:pt-7", ink ? "text-house lg:text-white [&_a:focus-visible]:outline-house lg:[&_a:focus-visible]:outline-white" : "text-white")}>
+    <nav aria-label="Main" className={cn("relative z-20 flex items-center gap-[clamp(10px,4.6vw,24px)] pl-gutter pr-3.5 pt-[var(--safe-top)] lg:gap-[34px] lg:pb-7 lg:pr-[calc(var(--gutter)-7px)] lg:pt-7", ink ? "text-house lg:text-white [&_a:focus-visible]:outline-house lg:[&_a:focus-visible]:outline-white" : "text-white")}>
       <Wordmark size="md" beam="bg-lamp" className="hidden lg:block" />
       {links.map(({ href, label }) => {
         const active = path === href || path.startsWith(`${href}/`)

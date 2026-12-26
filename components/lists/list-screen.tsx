@@ -160,7 +160,7 @@ function OpenList({ first, talk }: { first: ListPage; talk: boolean }) {
         )}
         {mine && (
           <Button asChild look={items.length ? "outline" : "lamp"} className="mt-3 w-full max-w-[520px] flex-none">
-            <Link href="/everything">
+            <Link href="/search">
               <Icon name="plus" />
               Add titles
             </Link>

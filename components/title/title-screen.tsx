@@ -49,7 +49,7 @@ function Missing() {
         title="We can’t find that title"
         action={
           <Button asChild look="lamp">
-            <Link href="/everything">Search for it</Link>
+            <Link href="/search">Search for it</Link>
           </Button>
         }
       >
