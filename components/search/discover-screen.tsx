@@ -11,7 +11,7 @@ import { useSearch } from "./use-search"
 
 const SHELVES = [
   { title: "Popular movies", query: "type=movie" },
-  { title: "Popular series", query: "type=tv" },
+  { title: "Popular series", query: "type=tv&language=en" },
   { title: "In theaters now", query: "when=theaters" },
 ]
 

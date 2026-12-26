@@ -3,7 +3,7 @@
 import type { FormEvent } from "react"
 import { Button, focusRing } from "@/components/castd/button"
 import { Sheet } from "@/components/castd/sheet"
-import { FILTER_KEYS, type FilterKey, type Filters, GENRES, LENGTHS, SERVICES, SORTS, TYPES, WHEN } from "@/lib/search/filters"
+import { FILTER_KEYS, type FilterKey, type Filters, GENRES, LANGUAGES, LENGTHS, SERVICES, SORTS, TYPES, WHEN } from "@/lib/search/filters"
 import { cn } from "@/lib/utils"
 
 const byLabel = (a: [string, string], b: [string, string]) => a[1].localeCompare(b[1])
@@ -19,6 +19,7 @@ export function FilterSheet({ filters, onApply, onClose }: { filters: Filters; o
     { key: "when", label: "Release", any: "Any time", options: Object.entries(WHEN) },
     { key: "year", label: "Year", any: "Any year", options: Array.from({ length: newest - FIRST_YEAR + 1 }, (_, i) => [String(newest - i), String(newest - i)]) },
     { key: "length", label: "Movie length", any: "Any length", options: Object.entries(LENGTHS) },
+    { key: "language", label: "Language", any: "Any language", options: Object.entries(LANGUAGES) },
     { key: "sort", label: "Show first", options: Object.entries(SORTS) },
   ]
 
@@ -33,7 +34,7 @@ export function FilterSheet({ filters, onApply, onClose }: { filters: Filters; o
       <form onSubmit={submit} className="flex min-h-0 flex-col gap-4">
         <div className="-mx-1 grid min-h-0 grid-cols-2 gap-3 overflow-y-auto px-1 pb-1">
           {fields.map(({ key, label, any, options }) => (
-            <label key={key} className="min-w-0 text-[16px] text-soft last:col-span-2">
+            <label key={key} className="min-w-0 text-[16px] text-soft">
               {label}
               <select
                 name={key}

@@ -88,6 +88,17 @@ describe("browsing", () => {
     expect(discoverParams("movie", { service: "8", length: "short" }, 1, now)).toMatchObject({ with_watch_providers: "8", watch_region: "US", "with_runtime.lte": "89" })
   })
 
+  it("leaves news and talk shows out of series, and can keep to one language", async () => {
+    expect(readFilters(new URLSearchParams("language=en"))).toEqual({ language: "en" })
+    expect(readFilters(new URLSearchParams("language=xx"))).toEqual({})
+    expect(describeFilters({ type: "tv", language: "en" })).toBe("Series, In English")
+    expect(discoverParams("tv", { language: "en" }, 1, now)).toMatchObject({ without_genres: "10763,10767", with_original_language: "en" })
+    expect(discoverParams("movie", {}, 1, now)).not.toHaveProperty("without_genres")
+    const show = (id: number, name: string, genre_ids: number[]) => ({ id, name, poster_path: null, genre_ids })
+    fakeTmdb({ "/discover/tv": page([show(1, "News", [10763]), show(2, "Drama", [18]), show(3, "Talk", [35, 10767])]) })
+    expect((await browseTitles({ type: "tv" }, 1)).titles.map((title) => title.title)).toEqual(["Drama"])
+  })
+
   it("lets movies and series take turns", async () => {
     fakeTmdb({ "/discover/movie": page([film(1, "A"), film(2, "B")]), "/discover/tv": page([{ id: 3, name: "C", poster_path: null }], 2) })
     const found = await browseTitles({ sort: "popular" }, 1)

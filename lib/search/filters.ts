@@ -34,12 +34,17 @@ export const SERVICES: Record<string, string> = {
   "1899": "HBO Max",
 }
 
+export const LANGUAGES: Record<string, string> = { en: "English", es: "Spanish", fr: "French", hi: "Hindi", ja: "Japanese", ko: "Korean" }
+
+/** TMDB's News and Talk. Nobody plans a night around them, but they crowd the popular series. Search still finds them. */
+export const LEFT_OUT = [10763, 10767]
+
 export const TYPES = { movie: "Movies", tv: "Series" }
 export const WHEN = { theaters: "In theaters", soon: "Coming soon" }
 export const LENGTHS = { short: "Under 90 minutes", medium: "90 minutes to 2 hours", long: "Over 2 hours" }
 export const SORTS = { popular: "Most popular", newest: "Newest", rated: "Highest rated" }
 
-export const FILTER_KEYS = ["type", "genre", "service", "when", "year", "length", "sort"] as const
+export const FILTER_KEYS = ["type", "genre", "service", "when", "year", "length", "language", "sort"] as const
 export type FilterKey = (typeof FILTER_KEYS)[number]
 export type Filters = Partial<Record<FilterKey, string>>
 
@@ -50,6 +55,7 @@ const allowed: Record<FilterKey, (value: string) => boolean> = {
   when: (value) => value in WHEN,
   year: (value) => /^(19|20)\d\d$/.test(value),
   length: (value) => value in LENGTHS,
+  language: (value) => value in LANGUAGES,
   sort: (value) => value in SORTS,
 }
 
@@ -72,6 +78,7 @@ export function describeFilters(filters: Filters): string {
     filters.when && WHEN[filters.when as keyof typeof WHEN],
     filters.year,
     filters.length && LENGTHS[filters.length as keyof typeof LENGTHS],
+    filters.language && `In ${LANGUAGES[filters.language]}`,
   ].filter(Boolean)
   return words.join(", ") || "Popular now"
 }
@@ -90,6 +97,8 @@ export function discoverParams(mediaType: MediaType, filters: Filters, page: num
   const date = movie ? "primary_release_date" : "first_air_date"
   const params: Record<string, string> = { page: String(page), include_adult: "false" }
   if (genres) params.with_genres = genres
+  if (!movie) params.without_genres = LEFT_OUT.join(",")
+  if (filters.language) params.with_original_language = filters.language
   if (filters.year) params[movie ? "primary_release_year" : "first_air_date_year"] = filters.year
   if (filters.service) Object.assign(params, { with_watch_providers: filters.service, watch_region: "US" })
   if (filters.length === "short") params["with_runtime.lte"] = "89"
