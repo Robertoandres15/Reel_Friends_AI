@@ -1,6 +1,6 @@
 import type { MediaType, Title } from "@/lib/now/types"
 import { type RawTitle, tmdb, toTitle } from "@/lib/titles"
-import { discoverParams, type Filters } from "./filters"
+import { discoverParams, LEFT_OUT, type Filters } from "./filters"
 
 export type Found = Title
 export type PersonWorks = { id: number; heading: string; titles: Found[] }
@@ -8,6 +8,7 @@ export type SearchResponse = { titles: Found[]; people: PersonWorks[]; page: num
 
 type RawPerson = { id: number; name: string; known_for_department?: string; popularity?: number; adult?: boolean }
 type RawPage<T> = { page: number; total_pages: number; results: T[] }
+type Listed = RawTitle & { genre_ids?: number[] }
 type Credit = RawTitle & { media_type?: string; job?: string }
 
 /** Nicknames, pairs and misspellings TMDB doesn't understand. */
@@ -80,8 +81,8 @@ export async function browseTitles(filters: Filters, page: number): Promise<Sear
   })
   const pages = await Promise.all(
     kinds.map(async ({ mediaType, params }) => {
-      const answer = await tmdb<RawPage<RawTitle>>(`/discover/${mediaType}`, params)
-      return { more: page < answer.total_pages, titles: answer.results.filter((raw) => !raw.adult).map((raw) => toTitle(mediaType, raw)) }
+      const answer = await tmdb<RawPage<Listed>>(`/discover/${mediaType}`, params)
+      return { more: page < answer.total_pages, titles: answer.results.filter((raw) => !raw.adult && !raw.genre_ids?.some((id) => LEFT_OUT.includes(id))).map((raw) => toTitle(mediaType, raw)) }
     }),
   )
   // Movies and series take turns, because their popularity numbers can't be compared.
