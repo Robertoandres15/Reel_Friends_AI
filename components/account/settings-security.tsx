@@ -3,10 +3,9 @@
 import { type FormEvent, useState } from "react"
 import { Button } from "@/components/castd/button"
 import { Field } from "@/components/castd/field"
-import { Sheet } from "@/components/castd/sheet"
 import { useOnline } from "@/components/castd/states"
-import { SUPPORT_EMAIL } from "@/lib/config"
 import { createClient } from "@/lib/supabase/client"
+import { DeleteAccount } from "./delete-account"
 import { RowButton, Section } from "./page-parts"
 
 export function Security({ email }: { email: string }) {
@@ -59,17 +58,7 @@ export function Security({ email }: { email: string }) {
           <RowButton onClick={() => setDeleting(true)}>Delete account</RowButton>
         </div>
       </Section>
-      {deleting && (
-        <Sheet title="Delete your account" onClose={() => setDeleting(false)}>
-          <p className="text-[18px] leading-[1.4] text-soft">Email us from {email} and we’ll delete your account and everything in it within 30 days. This can’t be undone.</p>
-          <Button asChild className="flex-none">
-            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Delete my Castd account")}`}>Write the email</a>
-          </Button>
-          <Button look="plain" size="sm" className="flex-none" onClick={() => setDeleting(false)}>
-            Keep my account
-          </Button>
-        </Sheet>
-      )}
+      {deleting && <DeleteAccount email={email} onClose={() => setDeleting(false)} />}
     </>
   )
 }

@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: "How do I delete my account?",
-    a: "Email us and we'll delete it within 30 days. You'll also find this in Settings, under Sign-in and security.",
+    a: "Go to Settings, then Sign-in and security, and tap Delete account. It's deleted right away. If you can't sign in, email us and we'll delete it within 30 days.",
   },
 ]
 
