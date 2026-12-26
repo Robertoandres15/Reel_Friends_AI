@@ -1,60 +1,34 @@
-const CACHE_NAME = "reel-friends-v2" // Updated cache version to force refresh
+const CACHE_NAME = "castd-v3" // A new name clears everything the old version kept.
 const urlsToCache = ["/", "/manifest.json", "/icon-192.png", "/icon-512.png"]
 
-// Install event - cache only essential static resources
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(urlsToCache)
-    }),
-  )
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(urlsToCache)))
   self.skipWaiting()
 })
 
-// Fetch event - network first strategy for navigation
+const keep = (request, response) => {
+  if (response.ok && !response.redirected) {
+    const copy = response.clone()
+    caches.open(CACHE_NAME).then((cache) => cache.put(request, copy))
+  }
+  return response
+}
+
+// Only pages and files that never change are kept. Answers from our server or the
+// database always come from the network: a kept copy would show old counts and lists.
 self.addEventListener("fetch", (event) => {
   const { request } = event
   const url = new URL(request.url)
-
-  if (url.pathname.startsWith("/api/")) {
-    return
-  }
+  if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return
 
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const responseClone = response.clone()
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(request, responseClone)
-            })
-          }
-          return response
-        })
-        .catch(() => {
-          return caches.match(request).then((cachedResponse) => {
-            return cachedResponse || caches.match("/")
-          })
-        }),
+        .then((response) => keep(request, response))
+        .catch(async () => (await caches.match(request)) || caches.match("/")),
     )
-  } else {
-    event.respondWith(
-      caches.match(request).then((response) => {
-        return (
-          response ||
-          fetch(request).then((fetchResponse) => {
-            if (fetchResponse.ok) {
-              const responseClone = fetchResponse.clone()
-              caches.open(CACHE_NAME).then((cache) => {
-                cache.put(request, responseClone)
-              })
-            }
-            return fetchResponse
-          })
-        )
-      }),
-    )
+  } else if (url.pathname.startsWith("/_next/static/") || urlsToCache.includes(url.pathname)) {
+    event.respondWith(caches.match(request).then((kept) => kept || fetch(request).then((response) => keep(request, response))))
   }
 })
 
@@ -122,12 +96,12 @@ self.addEventListener("notificationclick", (event) => {
       url = "/friends"
       break
     case "mutual_match":
-      url = "/explore"
+      url = "/matches"
       break
     case "list_comment":
     case "list_like":
     case "list_shared":
-      url = data.relatedId ? `/lists/${data.relatedId}` : "/lists"
+      url = data.relatedId ? `/lists/detail?id=${data.relatedId}` : "/lists"
       break
     case "recommendation_added_to_wishlist":
       url = "/profile"
@@ -156,7 +130,7 @@ self.addEventListener("notificationclick", (event) => {
   // Mark notification as read
   if (data.notificationId) {
     fetch(`/api/notifications/${data.notificationId}/read`, {
-      method: "POST",
+      method: "PATCH",
     }).catch(console.error)
   }
 })

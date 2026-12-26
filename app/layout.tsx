@@ -1,30 +1,35 @@
 import type React from "react";
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Jost } from "next/font/google";
 import "./globals.css";
 import ClientLayout from "./client-layout";
 
-const inter = Inter({
+const jost = Jost({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
-  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-jost",
+  weight: ["300", "400", "500", "600"],
 });
 
 export const metadata: Metadata = {
   title: "Castd",
   description:
-    "Discover Movies with Friends - Share recommendations, build wishlists, and discover your next favorite movie through your social circle.",
+    "Save what you’d watch. When your friends save the same thing, Castd brings you together and helps you pick the night.",
   generator: "Castd App",
   manifest: "/manifest.json",
-  viewport:
-    "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover",
-  themeColor: "#7c3aed",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
     title: "Castd",
   },
+};
+
+// Zoom stays enabled so people can enlarge text.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#090B0E",
 };
 
 export default function RootLayout({
@@ -61,7 +66,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`font-sans ${inter.variable}`}>
+      <body className={`font-sans ${jost.variable}`}>
         <ClientLayout>{children}</ClientLayout>
       </body>
     </html>

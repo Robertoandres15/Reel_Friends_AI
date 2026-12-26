@@ -1,32 +1,26 @@
 "use client";
 
 import type React from "react";
-
+import { AuthError, AuthPage, authActions, authForm } from "@/components/auth/auth-page";
+import { Button, textLink } from "@/components/castd/button";
+import { Field } from "@/components/castd/field";
+import { useOnline } from "@/components/castd/states";
+import { Sheet } from "@/components/castd/sheet";
 import { createClient, clearSupabaseSession } from "@/lib/supabase/client";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import Image from "next/image";
+
+const TERMS = [
+  ["1. Acceptance of Terms", "By accessing and using Castd, you accept and agree to be bound by the terms and provision of this agreement."],
+  ["2. User Accounts", "You are responsible for maintaining the confidentiality of your account and password and for restricting access to your computer."],
+  ["3. Content and Conduct", "Users must not post content that is illegal, harmful, threatening, abusive, harassing, defamatory, vulgar, obscene, or otherwise objectionable."],
+  ["4. Privacy", "Your privacy is important to us. Please review our Privacy Policy, which also governs your use of the Service."],
+  ["5. Intellectual Property", "The Service and its original content, features and functionality are and will remain the exclusive property of Castd and its licensors."],
+  ["6. Termination", "We may terminate or suspend your account and bar access to the Service immediately, without prior notice or liability, under our sole discretion."],
+  ["7. Disclaimer", "The information on this service is provided on an \"as is\" basis. To the fullest extent permitted by law, this Company excludes all representations, warranties, conditions and terms."],
+  ["8. Changes to Terms", "We reserve the right, at our sole discretion, to modify or replace these Terms at any time."],
+];
 
 export default function SignUpPage() {
   const [email, setEmail] = useState("");
@@ -36,8 +30,8 @@ export default function SignUpPage() {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [showTermsModal, setShowTermsModal] = useState(false);
-  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const router = useRouter();
+  const online = useOnline();
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,13 +59,10 @@ export default function SignUpPage() {
     }
 
     try {
-      console.log("[v0] === SIGNUP PROCESS START ===");
-      console.log("[v0] Step 1: Clearing all existing session data");
       clearSupabaseSession();
 
       await new Promise((resolve) => setTimeout(resolve, 300));
 
-      console.log("[v0] Step 2: Creating fresh Supabase client");
       const supabase = createClient();
 
       if (!supabase) {
@@ -83,8 +74,6 @@ export default function SignUpPage() {
       // Supabase stores emails lowercased; normalize so the session check
       // below can't fail on typed capitalization or a pasted trailing space
       const normalizedEmail = email.trim().toLowerCase();
-
-      console.log("[v0] Step 3: Starting signup for email:", normalizedEmail);
 
       const { data, error } = await supabase.auth.signUp({
         email: normalizedEmail,
@@ -121,14 +110,8 @@ export default function SignUpPage() {
         throw new Error("Account creation failed. Please try again.");
       }
 
-      console.log("[v0] Step 4: Signup successful for user:", {
-        id: data.user.id,
-        email: data.user.email,
-      });
-
       await new Promise((resolve) => setTimeout(resolve, 500));
 
-      console.log("[v0] Step 5: Verifying session");
       const {
         data: { session },
       } = await supabase.auth.getSession();
@@ -139,16 +122,8 @@ export default function SignUpPage() {
       }
 
       if (session.user.email?.toLowerCase() !== normalizedEmail) {
-        console.error("[v0] Session email mismatch after signup!", {
-          expectedEmail: normalizedEmail,
-          sessionEmail: session.user.email,
-        });
         throw new Error("Session verification failed. Please try signing in.");
       }
-
-      console.log("[v0] Step 6: Session verified successfully");
-      console.log("[v0] Step 7: Redirecting to onboarding");
-      console.log("[v0] === SIGNUP PROCESS COMPLETE ===");
 
       router.replace("/onboarding");
     } catch (error: unknown) {
@@ -169,246 +144,51 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="min-h-screen pt-[var(--safe-area-inset-top)] pb-[var(--safe-area-inset-bottom)] bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Image
-              src="/logo.svg"
-              alt="Castd logo"
-              width={32}
-              height={32}
-              className="h-8 w-8"
-              priority
-            />
-            <h1 className="text-2xl font-bold text-white">Castd</h1>
-          </div>
-          <p className="text-slate-300">Join the movie community</p>
-        </div>
-
-        <Card className="bg-white/5 border-white/10 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="text-white text-center">
-              Create Account
-            </CardTitle>
-            <CardDescription className="text-slate-300 text-center">
-              Start your movie discovery journey
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSignUp}>
-              <div className="grid gap-2">
-                <div className="space-y-1">
-                  <Label htmlFor="email" className="text-sm text-slate-300">
-                    Email
-                  </Label>
-                  <Input
-                    id="email"
-                    placeholder="Enter your email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-400"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <Label htmlFor="password" className="text-sm text-slate-300">
-                    Password
-                  </Label>
-                  <Input
-                    id="password"
-                    placeholder="Enter your password"
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-400"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <Label
-                    htmlFor="confirmPassword"
-                    className="text-sm text-slate-300"
-                  >
-                    Confirm Password
-                  </Label>
-                  <Input
-                    id="confirmPassword"
-                    placeholder="Confirm your password"
-                    type="password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-400"
-                  />
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-2 mt-4">
-                <Checkbox
-                  id="terms"
-                  checked={agreedToTerms}
-                  onCheckedChange={(checked) =>
-                    setAgreedToTerms(checked as boolean)
-                  }
-                  className="border-white/20 data-[state=checked]:bg-purple-600 data-[state=checked]:border-purple-600 mt-0.5"
-                />
-                <div className="grid gap-1.5 leading-none">
-                  <Label
-                    htmlFor="terms"
-                    className="text-sm text-slate-300 leading-relaxed cursor-pointer"
-                  >
-                    I have read and agree to the{" "}
-                    <Dialog
-                      open={showTermsModal}
-                      onOpenChange={setShowTermsModal}
-                    >
-                      <DialogTrigger asChild>
-                        <button
-                          type="button"
-                          className="text-purple-400 hover:text-purple-300 underline"
-                        >
-                          Terms & Conditions
-                        </button>
-                      </DialogTrigger>
-                      <DialogContent className="max-w-4xl max-h-[80vh] bg-slate-900 border-slate-700">
-                        <DialogHeader>
-                          <DialogTitle className="text-white">
-                            Terms & Conditions
-                          </DialogTitle>
-                          <DialogDescription className="text-slate-300">
-                            Please read our terms and conditions carefully
-                          </DialogDescription>
-                        </DialogHeader>
-                        <ScrollArea className="h-[60vh] pr-4">
-                          <div className="text-slate-300 space-y-4 text-sm">
-                            <h3 className="text-lg font-semibold text-purple-400">
-                              1. Acceptance of Terms
-                            </h3>
-                            <p>
-                              By accessing and using Castd, you accept and agree
-                              to be bound by the terms and provision of this
-                              agreement.
-                            </p>
-
-                            <h3 className="text-lg font-semibold text-purple-400">
-                              2. User Accounts
-                            </h3>
-                            <p>
-                              You are responsible for maintaining the
-                              confidentiality of your account and password and
-                              for restricting access to your computer.
-                            </p>
-
-                            <h3 className="text-lg font-semibold text-purple-400">
-                              3. Content and Conduct
-                            </h3>
-                            <p>
-                              Users must not post content that is illegal,
-                              harmful, threatening, abusive, harassing,
-                              defamatory, vulgar, obscene, or otherwise
-                              objectionable.
-                            </p>
-
-                            <h3 className="text-lg font-semibold text-purple-400">
-                              4. Privacy
-                            </h3>
-                            <p>
-                              Your privacy is important to us. Please review our
-                              Privacy Policy, which also governs your use of the
-                              Service.
-                            </p>
-
-                            <h3 className="text-lg font-semibold text-purple-400">
-                              5. Intellectual Property
-                            </h3>
-                            <p>
-                              The Service and its original content, features and
-                              functionality are and will remain the exclusive
-                              property of Castd and its licensors.
-                            </p>
-
-                            <h3 className="text-lg font-semibold text-purple-400">
-                              6. Termination
-                            </h3>
-                            <p>
-                              We may terminate or suspend your account and bar
-                              access to the Service immediately, without prior
-                              notice or liability, under our sole discretion.
-                            </p>
-
-                            <h3 className="text-lg font-semibold text-purple-400">
-                              7. Disclaimer
-                            </h3>
-                            <p>
-                              The information on this service is provided on an
-                              "as is" basis. To the fullest extent permitted by
-                              law, this Company excludes all representations,
-                              warranties, conditions and terms.
-                            </p>
-
-                            <h3 className="text-lg font-semibold text-purple-400">
-                              8. Changes to Terms
-                            </h3>
-                            <p>
-                              We reserve the right, at our sole discretion, to
-                              modify or replace these Terms at any time.
-                            </p>
-                          </div>
-                        </ScrollArea>
-                      </DialogContent>
-                    </Dialog>{" "}
-                    and{" "}
-                    <Link
-                      href="/legal/privacy?from=signup"
-                      className="text-purple-400 hover:text-purple-300 underline"
-                    >
-                      Privacy Policy
-                    </Link>
-                  </Label>
-                </div>
-              </div>
-
-              {error && error === "already_registered" ? (
-                <div className="mt-4 p-4 bg-orange-500/10 border border-orange-500/20 rounded-lg">
-                  <p className="text-orange-400 text-sm text-center mb-2">
-                    This email is already registered.
-                  </p>
-                  <div className="flex gap-2 justify-center">
-                    <Link href="/auth/login">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        className="bg-purple-600 hover:bg-purple-500 text-white border-purple-500"
-                      >
-                        Sign In Instead
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              ) : error ? (
-                <p className="text-red-500 text-sm mt-4 text-center">{error}</p>
-              ) : null}
-              <Button
-                disabled={isLoading}
-                className="w-full mt-6 bg-purple-600 hover:bg-purple-500 text-white"
-              >
-                {isLoading ? "Creating Account..." : "Create Account"}
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-        <div className="mt-6 text-center">
-          <p className="text-slate-300">
-            Already have an account?{" "}
-            <Link
-              href="/auth/login"
-              className="text-purple-400 hover:text-purple-300 underline"
-            >
-              Sign In
+    <AuthPage title="Make your account">
+      <form onSubmit={handleSignUp} className={authForm}>
+        <Field label="Email" type="email" autoComplete="email" autoCapitalize="none" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Field label="Password" hint="At least 6 characters" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <Field label="Password again" type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+        <div className="flex items-start gap-2 pt-1 text-[17px] leading-[1.4] text-soft">
+          <span className="-ml-2.5 -mt-2.5 flex size-11 flex-none items-center justify-center">
+            <input id="terms" type="checkbox" checked={agreedToTerms} onChange={(e) => setAgreedToTerms(e.target.checked)} className="size-6 accent-white [color-scheme:dark] outline-offset-[3px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white" />
+          </span>
+          <p>
+            <label htmlFor="terms">I have read and agree to the </label>
+            <button type="button" className={textLink} onClick={() => setShowTermsModal(true)}>
+              Terms &amp; Conditions
+            </button>{" "}
+            and{" "}
+            <Link href="/legal/privacy?from=signup" className={textLink}>
+              Privacy Policy
             </Link>
           </p>
         </div>
-      </div>
-    </div>
+        <AuthError>{error === "already_registered" ? "This email already has an account. Sign in instead." : error}</AuthError>
+        <div className={authActions}>
+          <Button look="lamp" type="submit" className="h-[66px] text-[23px]" disabled={isLoading || !online}>
+            {isLoading ? "Making your account" : "Make account"}
+          </Button>
+          <Button asChild look="plain" size="sm">
+            <Link href="/auth/login">Already on Castd? Sign in</Link>
+          </Button>
+        </div>
+      </form>
+      {showTermsModal && (
+        <Sheet title="Terms &amp; Conditions" onClose={() => setShowTermsModal(false)}>
+          <div tabIndex={0} role="region" aria-label="Terms" className="-mx-2 overflow-y-auto px-2 text-[17px] leading-[1.45] text-soft outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+            {TERMS.map(([heading, words]) => (
+              <section key={heading} className="pb-4">
+                <h3 className="pb-1 text-[18px] font-medium text-white">{heading}</h3>
+                <p>{words}</p>
+              </section>
+            ))}
+          </div>
+          <Button className="flex-none" onClick={() => setShowTermsModal(false)}>
+            Close
+          </Button>
+        </Sheet>
+      )}
+    </AuthPage>
   );
 }

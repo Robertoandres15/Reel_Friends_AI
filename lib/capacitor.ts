@@ -60,7 +60,7 @@ export const initializeCapacitor = async () => {
     try {
       // Configure status bar
       await StatusBar.setStyle({ style: Style.Dark });
-      await StatusBar.setBackgroundColor({ color: "#1a1a2e" });
+      await StatusBar.setBackgroundColor({ color: "#090B0E" });
 
       // Add native app class for styling
       document.body.classList.add("capacitor-native");

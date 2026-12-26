@@ -134,7 +134,7 @@ export async function POST(request: NextRequest) {
         if (list && list.user_id !== user.id) {
           // Get user's profile for notification
           const { data: userProfile } = await supabase
-            .from("profiles")
+            .from("users")
             .select("display_name")
             .eq("id", user.id)
             .single()
@@ -155,7 +155,7 @@ export async function POST(request: NextRequest) {
         if (list && list.user_id !== user.id) {
           // Get user's profile for notification
           const { data: userProfile } = await supabase
-            .from("profiles")
+            .from("users")
             .select("display_name")
             .eq("id", user.id)
             .single()

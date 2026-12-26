@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
       }
 
       const { data: accepterProfile } = await supabase
-        .from("profiles")
+        .from("users")
         .select("display_name")
         .eq("id", user.id)
         .single()

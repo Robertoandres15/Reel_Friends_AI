@@ -1,0 +1,1078 @@
+{
+  "app/api/auth/login/route.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 3
+    }
+  },
+  "app/api/auth/signin/route.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    }
+  },
+  "app/api/notifications/mark-all-read/route.ts": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "app/api/recommendations/actions/route.ts": {
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "app/api/reel-club/matches/decline/route.ts": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "app/api/reel-club/matches/route.ts": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "app/api/reel-club/shared-wishlist/route.ts": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "app/api/subscription/confirm-payment/route.ts": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "app/api/subscription/create-payment-intent/route.ts": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "app/api/tmdb/director/[directorId]/route.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 5
+    }
+  },
+  "app/api/tmdb/discover/route.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    }
+  },
+  "app/api/tmdb/now-playing-check/route.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 3
+    }
+  },
+  "app/api/tmdb/search/route.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    }
+  },
+  "app/legal/privacy/page.tsx": {
+    "react/no-unescaped-entities": {
+      "count": 10
+    }
+  },
+  "app/legal/terms/page.tsx": {
+    "react/no-unescaped-entities": {
+      "count": 16
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/Frameworks/Capacitor.framework/native-bridge.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/_0Qn3W4yNRHLuQ7I67FQM/_buildManifest.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/_0Qn3W4yNRHLuQ7I67FQM/_ssgManifest.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/1169-191ad7c7a67af9b2.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 20
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/2306-16ceebd9a0329a45.js": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 5
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/248aa416-5f2d2c4305d0f97b.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 59
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 5
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/2738-d5f9455b8e6043e3.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 9
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/2915.fbda140f3061c527.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 3
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/315.0de7cf4d6325758f.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/3406-c0ae2e23894b07f8.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 34
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/3530.cfda58975786747b.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 4
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/3626-fbc5531a5006a6df.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 15
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/371-6906203d4a987628.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 93
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 11
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/4275-4fdd5a272f014361.js": {
+    "@typescript-eslint/no-this-alias": {
+      "count": 36
+    },
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 341
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 32
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/50f77391-90e6b3ee864e20bd.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 630
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 16
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/5360-44eb6d12ad1daddb.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/5856-1fc503d45f77f30a.js": {
+    "@typescript-eslint/no-this-alias": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 498
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 27
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/5990.6c924675679eb608.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/6202-6209657cf69f0202.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 63
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 4
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/6614-956669987beecd28.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/6745-ff43ad02788a097c.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 9
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/6977-5cf86fce27920b5e.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/7540-dd4acb7d537f39c7.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 17
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/80-8591312a19866999.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/820-9811fcaa54f73c9c.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 15
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/8445-8ccdbb8ebbc07d39.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 13
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/8663-f7b77025379cae7d.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 21
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/869-b14104d6ee6546df.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 38
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 8
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/8709.835cacef624a6462.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 3
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/8732-65b3e2da99b6c6d5.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 9
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/9104-6884b6657281ca17.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/9163-99a57634c7776bf0.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 9
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/_not-found/page-2205c44908d70625.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 5
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/auth/auth-code-error/page-41a64c113d27c984.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 2
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/auth/check-email/page-68070155262c9543.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 2
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/auth/forgot-password/page-14a2cde2c6650d3d.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 11
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/auth/login/page-83f127d911fd84a9.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 14
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/auth/reset-password/page-2cdba68009d8fa26.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 14
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/auth/signup/page-4e56237361deed34.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/explore/loading-418c80f4ca2f5a30.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/explore/movie/page-b51ad8afc5b17190.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 5
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/explore/page-9748f0a2d0ff4f66.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 45
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/explore/tv/page-b3a375f89c81af25.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 4
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/feed/loading-cec07196db46d4cb.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/feed/page-8d4b3e595490e54c.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 56
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/friends/loading-d343804977fd29d2.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/friends/page-0d86a914e4283a57.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 37
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/friends/profile/page-b6fc204f29ba9e3c.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/layout-e0e381e47ab122a1.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 42
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 6
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/legal/privacy/page-799015acac3c5fb7.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 3
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/legal/terms/page-80c374c333c1b096.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 2
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/lists/detail/loading-4bd2071e005a3706.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/lists/detail/page-9fad017530847a61.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 15
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/lists/loading-da1d28525b338adf.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/lists/page-71842b99a1df1462.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 21
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/notifications/loading-8b667b9c55759b3e.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/notifications/page-44edc34a400eed0b.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/onboarding/loading-b14829e762d4fc44.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/onboarding/page-1900a860033e20b0.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 24
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/page-8d7f6ed21c46208b.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 22
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/profile/loading-def6cf672ef7909d.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/profile/page-a9662ea5400e9f76.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 22
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/settings/loading-339b9e81c06674b7.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/app/settings/page-0c738bb289c22315.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 51
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 9
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/framework-6ce4e3ddfdf27d64.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 683
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 16
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/main-7a6da8506f675d33.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 276
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 29
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/main-app-43c015214c8223d8.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 2
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/pages/_app-b88d6c34bf1a21da.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/pages/_error-f83c678f932c7675.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/polyfills-42372ed130431b0a.js": {
+    "@typescript-eslint/no-this-alias": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 307
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 51
+    }
+  },
+  "build/App.xcarchive/Products/Applications/App.app/public/_next/static/chunks/webpack-17a6f5d3523ae100.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 15
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/Frameworks/Capacitor.framework/native-bridge.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/EzngyDHI0UlrXh4FaLfs9/_buildManifest.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/EzngyDHI0UlrXh4FaLfs9/_ssgManifest.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/1149.4ebdb82a2c25867b.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 4
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/2306-16ceebd9a0329a45.js": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 5
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/248aa416-5f2d2c4305d0f97b.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 59
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 5
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/2738-d5f9455b8e6043e3.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 9
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/2915.fbda140f3061c527.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 3
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/315.0de7cf4d6325758f.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/3406-c0ae2e23894b07f8.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 34
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/3530-9190d47e5c41cc5e.js": {
+    "@typescript-eslint/no-this-alias": {
+      "count": 36
+    },
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 358
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 32
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/3626-fbc5531a5006a6df.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 15
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/371-6906203d4a987628.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 93
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 11
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/50f77391-90e6b3ee864e20bd.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 630
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 16
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/5360-44eb6d12ad1daddb.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/5856-1fc503d45f77f30a.js": {
+    "@typescript-eslint/no-this-alias": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 498
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 27
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/5990.6c924675679eb608.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/6202-6209657cf69f0202.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 63
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 4
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/6614-956669987beecd28.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/6745-ff43ad02788a097c.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 9
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/6977-5cf86fce27920b5e.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/7540-dd4acb7d537f39c7.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 17
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/80-8591312a19866999.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/820-9811fcaa54f73c9c.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 15
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/8445-8ccdbb8ebbc07d39.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 13
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/8615-79df7d1a3fa05476.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 24
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/869-b14104d6ee6546df.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 38
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 8
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/8709.835cacef624a6462.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 3
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/8732-65b3e2da99b6c6d5.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 9
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/9104-6884b6657281ca17.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/9163-99a57634c7776bf0.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 9
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/_not-found/page-2205c44908d70625.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 5
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/auth/auth-code-error/page-41a64c113d27c984.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 2
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/auth/check-email/page-68070155262c9543.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 2
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/auth/forgot-password/page-c7ca9867cc08ffcd.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 11
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/auth/login/page-5b9931142270eef7.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 14
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/auth/reset-password/page-95a43c449c8a7399.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 14
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/auth/signup/page-bd72ea362060e9ab.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/explore/loading-418c80f4ca2f5a30.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/explore/movie/page-b51ad8afc5b17190.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 5
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/explore/page-6bf4f1ae61ea79fe.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 45
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/explore/tv/page-b3a375f89c81af25.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 4
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/feed/loading-cec07196db46d4cb.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/feed/page-6763fd887855cb4f.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 56
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/friends/loading-d343804977fd29d2.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/friends/page-3f27309b868c97c9.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 37
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/friends/profile/page-ca42b1d528c5dd11.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/layout-029c5509874e97d8.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 45
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 6
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/legal/privacy/page-799015acac3c5fb7.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 3
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/legal/terms/page-80c374c333c1b096.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 2
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/lists/detail/loading-4bd2071e005a3706.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/lists/detail/page-9fad017530847a61.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 15
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/lists/loading-da1d28525b338adf.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/lists/page-71842b99a1df1462.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 21
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/notifications/loading-8b667b9c55759b3e.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/notifications/page-44edc34a400eed0b.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/onboarding/loading-b14829e762d4fc44.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/onboarding/page-02d22d922788823d.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 24
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/page-b78f3d28d1b44c28.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 25
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/profile/loading-def6cf672ef7909d.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/profile/page-e056dc41c179df42.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 22
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/settings/loading-339b9e81c06674b7.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/settings/page-3888b43e7fd50a11.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 51
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 9
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/app/support/page-c5365d348207b270.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 6
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/framework-6ce4e3ddfdf27d64.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 683
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 16
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/main-7a6da8506f675d33.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 276
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 29
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/main-app-43c015214c8223d8.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 2
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/pages/_app-b88d6c34bf1a21da.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/pages/_error-f83c678f932c7675.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 1
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/polyfills-42372ed130431b0a.js": {
+    "@typescript-eslint/no-this-alias": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 307
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 51
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/App.app/public/_next/static/chunks/webpack-10e7111545dc68f8.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 15
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "build/Build/Products/Debug-iphonesimulator/Capacitor/Capacitor.framework/native-bridge.js": {
+    "@typescript-eslint/no-unused-expressions": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "components/supabase-auth-handler.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "hooks/use-toast.ts": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "lib/capacitor.ts": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "lib/notifications.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    }
+  },
+  "lib/tmdb.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    }
+  },
+  "lib/types/database.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "scripts/build-android.js": {
+    "@typescript-eslint/no-require-imports": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/build-ios.js": {
+    "@typescript-eslint/no-require-imports": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/build-mobile.js": {
+    "@typescript-eslint/no-require-imports": {
+      "count": 3
+    }
+  },
+  "scripts/setup-mobile.js": {
+    "@typescript-eslint/no-require-imports": {
+      "count": 2
+    }
+  },
+  "tailwind.config.ts": {
+    "@typescript-eslint/no-require-imports": {
+      "count": 1
+    }
+  }
+}

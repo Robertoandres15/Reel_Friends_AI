@@ -12,7 +12,25 @@ const config: Config = {
   ],
   theme: {
   	extend: {
+  		// iPhone SE and other short screens.
+  		screens: { short: { raw: "(max-height: 740px)" } },
+  		// The side margin of full-screen pages: 24px, more on the website.
+  		spacing: { gutter: 'var(--gutter)' },
+  		fontFamily: {
+  			sans: ['var(--font-jost)', 'Futura', 'Century Gothic', 'sans-serif']
+  		},
+  		// Castd "One at a Time" tokens. Lamp is only for the main button and key status.
+  		boxShadow: {
+  			poster: '0 18px 50px rgba(0,0,0,0.45)'
+  		},
   		colors: {
+  			house: '#090B0E',
+  			panel: '#12151A',
+  			line: '#363B43',
+  			rule: '#767C86',
+  			soft: '#D5D8DC',
+  			quiet: '#C3C7CD',
+  			lamp: '#FFE2A8',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
@@ -70,6 +88,7 @@ const config: Config = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		keyframes: {
+  			pop: { '40%': { transform: 'scale(1.26)' } },
   			'accordion-down': {
   				from: {
   					height: '0'
@@ -88,6 +107,7 @@ const config: Config = {
   			}
   		},
   		animation: {
+  			pop: 'pop 460ms ease-out',
   			'accordion-down': 'accordion-down 0.2s ease-out',
   			'accordion-up': 'accordion-up 0.2s ease-out'
   		}

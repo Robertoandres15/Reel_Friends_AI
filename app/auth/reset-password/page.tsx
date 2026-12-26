@@ -1,16 +1,15 @@
 "use client";
 
 import type React from "react";
-
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-
+import { AuthError, AuthPage, authActions, authForm } from "@/components/auth/auth-page";
+import { Button } from "@/components/castd/button";
+import { Field } from "@/components/castd/field";
+import { useOnline } from "@/components/castd/states";
+import type { createClient } from "@/lib/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useToast } from "@/hooks/use-toast";
-import Image from "next/image";
 
 const INVALID_LINK_MESSAGE =
   "This reset link is invalid or has expired. Please request a new one.";
@@ -21,7 +20,8 @@ export default function ResetPasswordPage() {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
-  const [supabase, setSupabase] = useState<any>(null);
+  const online = useOnline();
+  const [supabase, setSupabase] = useState<ReturnType<typeof createClient> | null>(null);
 
   const { toast } = useToast();
 
@@ -71,7 +71,6 @@ export default function ResetPasswordPage() {
   const handleResetPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!supabase) return;
-    console.log("[v0] Supabase client initialized");
     setError(null);
 
     if (!password || !confirmPassword) {
@@ -89,7 +88,6 @@ export default function ResetPasswordPage() {
     const { error } = await supabase.auth.updateUser({
       password,
     });
-    console.log("[v0] Password reset attempt completed");
 
     if (error) {
       setError(error.message);
@@ -106,75 +104,22 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen pt-[var(--safe-area-inset-top)] pb-[var(--safe-area-inset-bottom)] bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Image
-              src="/logo.svg"
-              alt="Castd logo"
-              width={32}
-              height={32}
-              className="h-8 w-8"
-              priority
-            />
-            <h1 className="text-2xl font-bold text-white">Castd</h1>
-          </div>
+    <AuthPage title="Set a new password">
+      <form onSubmit={handleResetPassword} className={authForm}>
+        <Field label="New password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <Field label="New password again" type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+        <AuthError>{error}</AuthError>
+        <div className={authActions}>
+          <Button look="lamp" type="submit" className="h-[66px] text-[23px]" disabled={isLoading || !online}>
+            {isLoading ? "Saving" : "Save password"}
+          </Button>
+          {error === INVALID_LINK_MESSAGE && (
+            <Button asChild>
+              <Link href="/auth/forgot-password">Get a new link</Link>
+            </Button>
+          )}
         </div>
-
-        <Card className="bg-white/5 border-white/10 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="text-white text-center">
-              Reset Password
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleResetPassword}>
-              <div className="grid gap-2">
-                <div className="space-y-1">
-                  <Label htmlFor="password" className="text-sm text-slate-300">
-                    New Password
-                  </Label>
-                  <Input
-                    id="password"
-                    placeholder="Enter your password"
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-400"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <Label
-                    htmlFor="confirmPassword"
-                    className="text-sm text-slate-300"
-                  >
-                    Confirm Password
-                  </Label>
-                  <Input
-                    id="confirmPassword"
-                    placeholder="Confirm your password"
-                    type="password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-400"
-                  />
-                </div>
-              </div>
-
-              {error && (
-                <p className="text-red-500 text-sm mt-4 text-center">{error}</p>
-              )}
-              <Button
-                disabled={isLoading}
-                className="w-full mt-6 bg-purple-600 hover:bg-purple-500 text-white"
-              >
-                {isLoading ? "Resetting Password..." : "Reset Password"}
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+      </form>
+    </AuthPage>
   );
 }

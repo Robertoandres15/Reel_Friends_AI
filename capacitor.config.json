@@ -2,6 +2,7 @@
   "appId": "com.reelfriendsapp",
   "appName": "Castd",
   "webDir": "out",
+  "backgroundColor": "#090B0E",
   "plugins": {
     "CapacitorHttp": {
       "enabled": true
@@ -9,18 +10,18 @@
     "SplashScreen": {
       "launchShowDuration": 1,
       "launchAutoHide": false,
-      "backgroundColor": "#1a1a2e",
+      "backgroundColor": "#090B0E",
       "showSpinner": false,
       "androidSplashResourceName": "splash",
       "androidScaleType": "CENTER_CROP",
       "iosSpinnerStyle": "small",
-      "spinnerColor": "#7c3aed",
+      "spinnerColor": "#FFE2A8",
       "splashFullScreen": true,
       "splashImmersive": true
     },
     "StatusBar": {
       "style": "dark",
-      "backgroundColor": "#1e293b"
+      "backgroundColor": "#090B0E"
     },
     "Keyboard": {
       "resize": "native",

@@ -36,9 +36,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "List not found or access denied" }, { status: 404 })
     }
 
-    const { data: userProfile } = await supabase.from("profiles").select("display_name").eq("id", user.id).single()
+    const { data: userProfile } = await supabase.from("users").select("display_name").eq("id", user.id).single()
 
-    const senderName = userProfile?.display_name || user.user_metadata?.display_name || user.email || "Someone"
+    const senderName = userProfile?.display_name || user.user_metadata?.display_name || "Someone"
 
     try {
       await Promise.all(

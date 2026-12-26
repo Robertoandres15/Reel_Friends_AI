@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Friendship already exists" }, { status: 400 })
     }
 
-    const { data: senderProfile } = await supabase.from("profiles").select("display_name").eq("id", user.id).single()
+    const { data: senderProfile } = await supabase.from("users").select("display_name").eq("id", user.id).single()
 
     // Create friend request
     const { error } = await supabase.from("friends").insert({
