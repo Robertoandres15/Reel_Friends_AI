@@ -2,6 +2,7 @@
   "appId": "com.reelfriendsapp",
   "appName": "Castd",
   "webDir": "out",
+  "backgroundColor": "#090B0E",
   "plugins": {
     "CapacitorHttp": {
       "enabled": true
