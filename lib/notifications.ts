@@ -84,7 +84,7 @@ export async function sendPushNotification(notification: any) {
             payload: {
               title: notification.title,
               body: notification.message,
-              icon: "/icon-192x192.png",
+              icon: "/icon-192.png",
               badge: "/badge-72x72.png",
               data: {
                 notificationId: notification.id,
