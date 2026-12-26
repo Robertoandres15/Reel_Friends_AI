@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
         if (recommender_id && recommender_id !== user.id) {
           try {
             const { data: userProfile } = await supabase
-              .from("profiles")
+              .from("users")
               .select("display_name")
               .eq("id", user.id)
               .single()

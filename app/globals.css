@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Safe areas for the redesigned screens. The native app sets --safe-area-inset-*
+   on <body>; the web uses env(). Minimums keep a margin in browsers. */
+body {
+  --gutter: 24px;
+  --safe-top: max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px), 12px);
+  --safe-bottom: max(var(--safe-area-inset-bottom, 0px), env(safe-area-inset-bottom, 0px), 20px);
+}
+
+@media (min-width: 1024px) {
+  body {
+    --gutter: clamp(40px, 4vw, 56px);
+  }
+}
+
 /* Simplified CSS variables to basic format without @layer */
 :root {
   --background: 0 0% 100%;
@@ -85,9 +99,10 @@ body {
   }
 }
 
-/* Hide bottom navigation when keyboard is open */
-body.keyboard-open .mobile-bottom-nav {
-  display: none !important;
+/* Redesigned screens reach the bottom edge and add their own safe area. */
+body:has([data-stage]) {
+  padding-bottom: 0;
+  background-color: #090b0e;
 }
 
 /* Reduce bottom padding when keyboard is visible so content isn't pushed under hidden nav */
@@ -131,4 +146,15 @@ body.keyboard-open {
   -webkit-user-drag: none;
   user-select: none;
   pointer-events: auto;
+}
+
+/* The iPhone app's clock and battery are white, so bright artwork is dimmed behind them. */
+body.capacitor-native::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: env(safe-area-inset-top);
+  pointer-events: none;
+  background: linear-gradient(rgb(9 11 14 / 0.6) 70%, rgb(9 11 14 / 0));
 }

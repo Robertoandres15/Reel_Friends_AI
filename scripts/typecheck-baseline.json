@@ -1,0 +1,14 @@
+{
+  "app/api/auth/login/route.ts": 3,
+  "app/api/lists/[listId]/items/route.ts": 2,
+  "app/api/notifications/push/route.ts": 1,
+  "app/api/reel-club/matches/route.ts": 2,
+  "app/api/reel-club/progress/route.ts": 3,
+  "app/api/reel-club/shared-wishlist/route.ts": 6,
+  "app/api/reel-club/watch-party/route.ts": 1,
+  "app/api/tmdb/director/[directorId]/route.ts": 1,
+  "app/api/tmdb/discover/route.ts": 6,
+  "app/api/tmdb/search/route.ts": 3,
+  "components/supabase-auth-handler.tsx": 2,
+  "lib/push-notifications.ts": 1
+}

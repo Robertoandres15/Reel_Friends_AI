@@ -1,5 +1,9 @@
 import Link from "next/link"
-import { Card } from "@/components/ui/card"
+import { Stage } from "@/components/castd/artwork"
+import { textLink } from "@/components/castd/button"
+import { TopButtons } from "@/components/castd/top-buttons"
+import { HOUSE_ART } from "@/components/now/house"
+import { SUPPORT_EMAIL } from "@/lib/config"
 
 export const metadata = {
   title: "Support — Castd",
@@ -9,71 +13,53 @@ export const metadata = {
 const faqs = [
   {
     q: "How do I create an account?",
-    a: "Tap Sign Up on the welcome screen and register with your email address. You can complete your movie and series preferences during onboarding to get better recommendations.",
+    a: "Make an account with your email address, choose a username, and save a few titles you want to watch.",
   },
   {
     q: "How do I add friends?",
-    a: "Go to the Friends tab and search for friends by username, or invite them with a link. Once connected, you'll see their recommendations and wishlists in your feed.",
+    a: "Tap your photo, then Friends. Search by name or username, or text an invite. Once you're friends, what they recommend shows up in Now.",
   },
   {
     q: "How do mutual matches work?",
-    a: "When you and a friend both add the same movie or show to your wishlists, Castd flags it as a match — a great pick for your next watch night.",
+    a: "When you and a friend both save the same movie or show, it becomes a match. When everyone in it says yes, you can pick a time together.",
   },
   {
     q: "How do I reset my password?",
-    a: "On the login screen, tap \"Forgot password?\" and enter your email. We'll send you a reset link.",
+    a: "On the sign-in screen, tap Forgot your password? and enter your email. We'll send you a link to set a new one.",
   },
   {
     q: "How do I delete my account?",
-    a: "Go to Settings and choose Delete Account, or email us and we'll process the deletion for you within 30 days.",
+    a: "Email us and we'll delete it within 30 days. You'll also find this in Settings, under Sign-in and security.",
   },
 ]
 
 export default function SupportPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
-      <div className="mx-auto max-w-2xl px-6 py-16">
-        <h1 className="text-4xl font-bold mb-2">Castd Support</h1>
-        <p className="text-slate-300 mb-10">
-          Questions, feedback, or trouble with the app? We're here to help.
+    <Stage art={HOUSE_ART}>
+      <TopButtons />
+      <main className="mx-auto w-full max-w-[568px] px-6 pb-[calc(var(--safe-bottom)+16px)] pt-4">
+        <h1 className="text-[44px] font-medium leading-[1.02]">How can we help?</h1>
+        <p className="pb-8 pt-3 text-[18px] leading-[1.4] text-soft">
+          Email{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`} className={textLink}>
+            {SUPPORT_EMAIL}
+          </a>{" "}
+          and we’ll get back to you within 1–2 business days.
         </p>
-
-        <Card className="bg-slate-800/60 border-slate-700 p-6 mb-10">
-          <h2 className="text-xl font-semibold text-white mb-2">Contact us</h2>
-          <p className="text-slate-300">
-            Email{" "}
-            <a
-              href="mailto:Roberto@reel-friends.ai"
-              className="text-purple-400 underline underline-offset-4"
-            >
-              Roberto@reel-friends.ai
-            </a>{" "}
-            and we'll get back to you within 1–2 business days.
-          </p>
-        </Card>
-
-        <h2 className="text-2xl font-semibold mb-6">Frequently asked questions</h2>
-        <div className="space-y-4 mb-12">
-          {faqs.map((f) => (
-            <Card key={f.q} className="bg-slate-800/60 border-slate-700 p-5">
-              <h3 className="font-semibold text-white mb-1">{f.q}</h3>
-              <p className="text-slate-300 text-sm leading-relaxed">{f.a}</p>
-            </Card>
+        {faqs.map(({ q, a }) => (
+          <section key={q} className="border-t border-line py-5">
+            <h2 className="text-[20px] font-medium leading-tight">{q}</h2>
+            <p className="pt-1.5 text-[18px] leading-[1.45] text-soft">{a}</p>
+          </section>
+        ))}
+        <nav aria-label="More" className="flex flex-wrap gap-x-6 border-t border-line pt-3 text-[17px]">
+          {[["/legal/privacy", "Privacy Policy"], ["/legal/terms", "Terms of Service"], ["/", "Home"]].map(([href, label]) => (
+            <Link key={href} href={href} className={`${textLink} flex min-h-[44px] items-center`}>
+              {label}
+            </Link>
           ))}
-        </div>
-
-        <div className="flex gap-6 text-sm text-slate-400">
-          <Link href="/legal/privacy" className="hover:text-white underline underline-offset-4">
-            Privacy Policy
-          </Link>
-          <Link href="/legal/terms" className="hover:text-white underline underline-offset-4">
-            Terms of Service
-          </Link>
-          <Link href="/" className="hover:text-white underline underline-offset-4">
-            Home
-          </Link>
-        </div>
-      </div>
-    </div>
+        </nav>
+      </main>
+    </Stage>
   )
 }

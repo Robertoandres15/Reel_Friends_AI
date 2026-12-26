@@ -109,7 +109,7 @@ export async function POST(request: NextRequest, { params }: { params: { listId:
             if (matchingItems && matchingItems.length > 0) {
               // Get current user's profile
               const { data: userProfile } = await supabase
-                .from("profiles")
+                .from("users")
                 .select("display_name")
                 .eq("id", user.id)
                 .single()

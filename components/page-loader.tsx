@@ -4,7 +4,7 @@ export function PageLoader() {
       style={{
         position: "fixed",
         inset: 0,
-        backgroundColor: "#1a1a2e",
+        backgroundColor: "#090B0E",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -16,8 +16,8 @@ export function PageLoader() {
           width: 48,
           height: 48,
           borderRadius: "50%",
-          border: "3px solid rgba(124,58,237,0.3)",
-          borderTopColor: "#7c3aed",
+          border: "3px solid #363B43",
+          borderTopColor: "#FFFFFF",
           animation: "spin 0.8s linear infinite",
         }}
       />

@@ -1,22 +1,9 @@
-"use client";
+import { LegalPage } from "@/components/legal/legal-page"
 
-export default function TermsOfService() {
+export default function TermsOfServicePage() {
   return (
-    <div className="min-h-screen pt-[var(--safe-area-inset-top)] pb-[var(--safe-area-inset-bottom)] bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="bg-white/10 backdrop-blur-md rounded-xl p-8 border border-white/20">
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-white mb-2">
-              Terms of Service
-            </h1>
-            <div className="text-slate-300 space-y-1">
-              <p>Effective Date: [Insert Date]</p>
-              <p>Last Updated: [Insert Date]</p>
-            </div>
-          </div>
-
-          <div className="prose prose-invert max-w-none space-y-6 text-slate-200">
-            <p>
+    <LegalPage title="Terms of Service" dates={["Effective Date: [Insert Date]", "Last Updated: [Insert Date]"]}>
+<p>
               Welcome to Castd ("App"), operated by [Your Company Name] ("we,"
               "us," or "our"). By accessing or using Castd, you agree to these
               Terms & Conditions ("Terms"). If you do not agree, do not use the
@@ -24,10 +11,10 @@ export default function TermsOfService() {
             </p>
 
             <section>
-              <h2 className="text-xl font-semibold text-white mb-3">
+              <h2>
                 1. Eligibility
               </h2>
-              <ul className="space-y-2 list-disc list-inside">
+              <ul>
                 <li>
                   You must be at least 13 years old (or the minimum digital
                   consent age in your country) to use Reel Friends.
@@ -40,10 +27,10 @@ export default function TermsOfService() {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white mb-3">
+              <h2>
                 2. Your Account
               </h2>
-              <ul className="space-y-2 list-disc list-inside">
+              <ul>
                 <li>
                   You are responsible for keeping your login details secure.
                 </li>
@@ -59,11 +46,11 @@ export default function TermsOfService() {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white mb-3">
+              <h2>
                 3. Use of the App
               </h2>
-              <p className="mb-2">You agree not to:</p>
-              <ul className="space-y-2 list-disc list-inside">
+              <p>You agree not to:</p>
+              <ul>
                 <li>Use the App for illegal purposes.</li>
                 <li>
                   Post or share content that is offensive, defamatory,
@@ -71,18 +58,18 @@ export default function TermsOfService() {
                 </li>
                 <li>Attempt to hack, reverse-engineer, or disrupt the App.</li>
               </ul>
-              <p className="mt-2">
+              <p>
                 We may remove content or restrict access at our discretion.
               </p>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white mb-3">
+              <h2>
                 4. Content Ownership
               </h2>
-              <div className="space-y-3">
+              <div>
                 <div>
-                  <h3 className="font-semibold text-white">Your Content:</h3>
+                  <h3>Your Content:</h3>
                   <p>
                     You retain ownership of the content you create or share. By
                     submitting content, you grant us a worldwide, non-exclusive,
@@ -91,7 +78,7 @@ export default function TermsOfService() {
                   </p>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-white">Our Content:</h3>
+                  <h3>Our Content:</h3>
                   <p>
                     All trademarks, branding, software, and design belong to us.
                     You may not copy or use them without permission.
@@ -101,10 +88,10 @@ export default function TermsOfService() {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white mb-3">
+              <h2>
                 5. Advertising & Communications
               </h2>
-              <ul className="space-y-2 list-disc list-inside">
+              <ul>
                 <li>
                   We may use your data to show you advertising only inside the
                   App (never sold to third parties).
@@ -118,7 +105,7 @@ export default function TermsOfService() {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white mb-3">
+              <h2>
                 6. Disclaimer of Warranties
               </h2>
               <p>
@@ -130,11 +117,11 @@ export default function TermsOfService() {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white mb-3">
+              <h2>
                 7. Limitation of Liability
               </h2>
-              <p className="mb-2">To the fullest extent permitted by law:</p>
-              <ul className="space-y-2 list-disc list-inside">
+              <p>To the fullest extent permitted by law:</p>
+              <ul>
                 <li>
                   We are not liable for any direct, indirect, incidental,
                   consequential, special, or exemplary damages of any kind
@@ -153,7 +140,7 @@ export default function TermsOfService() {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white mb-3">
+              <h2>
                 8. Indemnification
               </h2>
               <p>
@@ -164,7 +151,7 @@ export default function TermsOfService() {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white mb-3">
+              <h2>
                 9. Termination
               </h2>
               <p>
@@ -175,7 +162,7 @@ export default function TermsOfService() {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white mb-3">
+              <h2>
                 10. Governing Law
               </h2>
               <p>
@@ -187,7 +174,7 @@ export default function TermsOfService() {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white mb-3">
+              <h2>
                 11. Changes to These Terms
               </h2>
               <p>
@@ -196,18 +183,6 @@ export default function TermsOfService() {
                 the new Terms.
               </p>
             </section>
-          </div>
-
-          <div className="mt-8 pt-6 border-t border-white/20">
-            <button
-              onClick={() => window.history.back()}
-              className="px-6 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors"
-            >
-              Back to Settings
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+    </LegalPage>
+  )
 }

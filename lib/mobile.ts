@@ -1,6 +1,6 @@
 import { Capacitor } from "@capacitor/core";
 import { StatusBar, Style } from "@capacitor/status-bar";
-import { Haptics, ImpactStyle } from "@capacitor/haptics";
+import { Haptics, ImpactStyle, NotificationType } from "@capacitor/haptics";
 import { App } from "@capacitor/app";
 import { Keyboard } from "@capacitor/keyboard";
 
@@ -41,7 +41,7 @@ export const initializeMobileFeatures = async () => {
 
   try {
     await StatusBar.setStyle({ style: Style.Dark });
-    await StatusBar.setBackgroundColor({ color: "#1e293b" });
+    await StatusBar.setBackgroundColor({ color: "#090B0E" });
 
     const appStateListener = await App.addListener(
       "appStateChange",
@@ -109,6 +109,16 @@ export const triggerHaptic = async (
 
   try {
     await Haptics.impact({ style });
+  } catch (error) {
+    console.error("[mobile] Error triggering haptic:", error);
+  }
+};
+
+export const triggerSuccessHaptic = async () => {
+  if (!isMobile()) return;
+
+  try {
+    await Haptics.notification({ type: NotificationType.Success });
   } catch (error) {
     console.error("[mobile] Error triggering haptic:", error);
   }

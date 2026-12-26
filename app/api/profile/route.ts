@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server"
+import { countFriends } from "@/lib/friends"
 import { type NextRequest, NextResponse } from "next/server"
 
 export const dynamic = "force-dynamic"
@@ -23,15 +24,18 @@ export async function GET() {
     }
 
     // Get user stats
-    const [listsResult, friendsResult, activitiesResult] = await Promise.all([
+    const [listsResult, friends, activitiesResult] = await Promise.all([
       supabase.from("lists").select("id").eq("user_id", user.id),
-      supabase.from("friends").select("id").eq("user_id", user.id).eq("status", "accepted"),
+      countFriends(supabase, user.id).catch((error) => {
+        console.error("Friend count error:", error)
+        return 0
+      }),
       supabase.from("feed_activities").select("id").eq("user_id", user.id),
     ])
 
     const stats = {
       lists: listsResult.data?.length || 0,
-      friends: friendsResult.data?.length || 0,
+      friends,
       activities: activitiesResult.data?.length || 0,
     }
 

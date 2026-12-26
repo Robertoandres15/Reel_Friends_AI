@@ -8,6 +8,7 @@ import { initializeCapacitor } from "@/lib/capacitor";
 import { SupabaseAuthHandler } from "@/components/supabase-auth-handler";
 import { useSafeAreaInsets } from "@/hooks/use-safe-area-insets";
 import { PageLoader } from "@/components/page-loader";
+import { InviteClaimer } from "@/components/invites/claimer";
 import { Toaster } from "@/components/ui/toaster";
 
 function CapacitorInitializer() {
@@ -35,6 +36,7 @@ export default function ClientLayout({
       <CapacitorInitializer />
       <SafeAreaInitializer />
       <SupabaseAuthHandler />
+      <InviteClaimer />
       <Suspense fallback={<PageLoader />}>{children}</Suspense>
       <Toaster />
       <Analytics />
