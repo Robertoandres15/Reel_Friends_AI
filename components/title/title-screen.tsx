@@ -161,7 +161,7 @@ function Title({ title, social: loaded }: TitlePage) {
         <WhereToWatch title={title} />
         {/* Always in reach, however long the page is. */}
         <div
-          className="sticky bottom-0 z-10 -mx-6 -mt-[13px] flex !w-auto !max-w-[568px] flex-col gap-2 px-gutter pb-[var(--safe-bottom)] pt-[13px]"
+          className="sticky bottom-0 z-10 -mx-gutter -mt-[13px] flex !w-auto !max-w-[calc(520px+2*var(--gutter))] flex-col gap-2 px-gutter pb-[var(--safe-bottom)] pt-[13px]"
           style={{ backgroundColor: art.kind === "poster" ? art.background : "#090B0E" }}
         >
           <p role="status" className="text-[16px] empty:hidden">

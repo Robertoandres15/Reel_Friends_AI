@@ -14,7 +14,7 @@ import { titleHref } from "@/components/now/api"
 import { useLoad } from "@/components/now/use-now"
 import { type Episode, progressLine } from "@/lib/matches/episodes"
 import type { Series, SeriesPage } from "@/lib/matches/types"
-import { dayWords, isLater, names, whenWords } from "@/lib/matches/words"
+import { dayWords, isLater, whenWords, withYou } from "@/lib/matches/words"
 import { triggerHaptic } from "@/lib/mobile"
 import { cn } from "@/lib/utils"
 import { getSeries, sendJump, sendNight, sendWatched, undoWatched } from "./api"
@@ -142,7 +142,7 @@ function Together({ first }: { first: SeriesPage }) {
         <div className="flex items-center gap-3">
           <FaceRow match={match} size={46} ring="cutout" overlap />
           <p className="min-w-0 text-[18px] leading-[1.3]">
-            <span className="line-clamp-2">{next ? "Next for you" : "You"} and {names(match.friends)}</span>
+            <span className="line-clamp-2">{withYou(match.friends, next ? "Next for you" : "You")}</span>
             <span className="block text-[16px] text-soft">{progressLine(match.me.id, match.friends, series.at, next)}</span>
           </p>
         </div>

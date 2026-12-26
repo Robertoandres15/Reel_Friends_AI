@@ -4,7 +4,7 @@ export default function TermsOfServicePage() {
   return (
     <LegalPage title="Terms of Service" dates={["Effective Date: [Insert Date]", "Last Updated: [Insert Date]"]}>
 <p>
-              Welcome to Castd ("App"), operated by [Your Company Name] ("we,"
+              Welcome to Castd ("App"), operated by Witty Stickers LLC ("we,"
               "us," or "our"). By accessing or using Castd, you agree to these
               Terms & Conditions ("Terms"). If you do not agree, do not use the
               App.
@@ -166,8 +166,7 @@ export default function TermsOfServicePage() {
                 10. Governing Law
               </h2>
               <p>
-                These Terms are governed by the laws of [Insert State/Country,
-                e.g., Florida, USA], without regard to conflict-of-law
+                These Terms are governed by the laws of Florida, USA, without regard to conflict-of-law
                 principles. Disputes will be resolved in the courts of that
                 jurisdiction.
               </p>

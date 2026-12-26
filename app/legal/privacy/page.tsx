@@ -1,4 +1,5 @@
 import { LegalPage } from "@/components/legal/legal-page"
+import { SUPPORT_EMAIL } from "@/lib/config"
 
 export default function PrivacyPolicyPage() {
   return (
@@ -85,7 +86,7 @@ export default function PrivacyPolicyPage() {
               <p>
                 We retain your information as long as you maintain an account.
                 You may request deletion of your account and associated data by
-                contacting us at [Insert Email].
+                contacting us at <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
               </p>
             </section>
 
@@ -105,8 +106,8 @@ export default function PrivacyPolicyPage() {
               </h2>
               <p>
                 Depending on your location, you may have rights to access,
-                update, or delete your personal information. Contact us at
-                [Insert Email] to exercise these rights.
+                update, or delete your personal information. Contact us at{" "}
+                <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> to exercise these rights.
               </p>
             </section>
 
@@ -137,12 +138,7 @@ export default function PrivacyPolicyPage() {
               <p>
                 If you have questions about this Privacy Policy or your data,
                 please contact us at:{" "}
-                <a
-                  href="mailto:wittysticker@gmail.com"
-                 
-                >
-                  wittysticker@gmail.com
-                </a>
+                <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
               </p>
             </section>
     </LegalPage>

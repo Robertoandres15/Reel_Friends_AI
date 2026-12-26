@@ -236,7 +236,7 @@ export function MatchStage({ match: first, detail, count, me, section, onNext, o
             <h1
               ref={heading}
               tabIndex={-1}
-              className="absolute left-6 top-[116px] text-[44px] font-medium leading-none outline-none short:left-[66px] short:top-[101px] short:text-[32px]"
+              className="absolute left-gutter top-[116px] text-[44px] font-medium leading-none outline-none short:left-[66px] short:top-[101px] short:text-[32px]"
               style={{
                 opacity: phase === "in" ? 1 : 0,
                 transform: phase === "in" ? "none" : "translateY(28px)",

@@ -40,7 +40,7 @@ export function SearchBar({ text, onText, onSearch, onFilter, active, onClear }:
   }
 
   return (
-    <form role="search" onSubmit={submit} className="flex items-center gap-2 px-6 pt-1">
+    <form role="search" onSubmit={submit} className="flex items-center gap-2 px-gutter pt-1">
       <div className="relative min-w-0 flex-1">
         <span className="pointer-events-none absolute left-4 top-3.5 text-soft">
           <Icon name="search" />

@@ -72,8 +72,11 @@ export async function deleteAccount(admin: SupabaseClient, me: string) {
   const { error } = await admin.auth.admin.deleteUser(me)
   if (error && error.status !== 404) throw error
 
-  // Likes and comments on my lists aren't linked to the list, so nothing else removes them.
-  if (lists.length === 0) return
-  const left = await admin.from("social_signals").delete().eq("target_type", "list").in("target_id", lists)
-  if (left.error) console.error("Clearing comments after an account was deleted:", left.error.message)
+  // These point at me or my lists without a database link, so nothing else removes them:
+  // "became friends" in a friend's activity, and likes and comments on my lists.
+  const left = await Promise.all([
+    admin.from("feed_activities").delete().eq("target_type", "user").eq("target_id", me),
+    ...(lists.length ? [admin.from("social_signals").delete().eq("target_type", "list").in("target_id", lists)] : []),
+  ])
+  for (const { error: problem } of left) if (problem) console.error("Clearing up after an account was deleted:", problem.message)
 }

@@ -4,7 +4,7 @@ import { answerMatch, pickTime, suggestTime } from "@/lib/matches/change"
 import { loadMatch, loadMatches, shownMatches } from "@/lib/matches/load"
 import { connectedTo, favorite, groupState } from "@/lib/matches/rules"
 import type { Answer, Match, WatchTime } from "@/lib/matches/types"
-import { matchLine, matchStatus, names, whenWords } from "@/lib/matches/words"
+import { matchLine, matchStatus, names, whenWords, withYou } from "@/lib/matches/words"
 import type { SavedRow } from "@/lib/now/queue"
 import { inTheaters } from "@/lib/titles"
 import { testDb } from "./test-db"
@@ -206,6 +206,8 @@ describe("rules and words", () => {
     expect(matchLine(with_("in", person("Jo", "yes")), true, "Jo")).toBe("Jo is in. That’s everyone.")
     expect(matchLine({ ...with_("ended"), gone: ["Jo"] }, true)).toMatch(/^Jo is sitting this one out/)
     expect(names(["A", "B", "C", "D"].map((name) => ({ name })))).toBe("A, B and 2 others")
+    expect(withYou([{ name: "Maya" }])).toBe("You and Maya")
+    expect(withYou([{ name: "Maya" }, { name: "Dev" }])).toBe("You, Maya and Dev")
     expect(matchStatus(ask)).toBe("Needs your vote")
   })
 

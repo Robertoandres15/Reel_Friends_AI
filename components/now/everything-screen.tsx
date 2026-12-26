@@ -69,7 +69,7 @@ export function EverythingScreen() {
         {query ? (
           <Results key={query} query={query} heading={q ? `Results for “${q}”` : describeFilters(filters)} />
         ) : (
-          <div className="-mx-6 flex flex-1 flex-col">
+          <div className="-mx-gutter flex flex-1 flex-col">
             {state.status === "loading" && <LoadingState />}
             {state.status === "error" && <ErrorState onRetry={reload} />}
             {data && data.matches.length + data.items.length === 0 && (

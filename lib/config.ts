@@ -9,7 +9,7 @@ export const FIRST_SAVES = 8
 /** "For you" picks added to the Now queue. */
 export const PICKS = 6
 
-/** Shown on Help. */
+/** Shown on Help and in the Privacy Policy. */
 export const SUPPORT_EMAIL = "Roberto@reel-friends.ai"
 
 /** The App Store page. The landing page hides "Get the iPhone app" until this is set. */

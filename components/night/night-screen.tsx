@@ -11,7 +11,7 @@ import { usePoll } from "@/components/matches/use-live-match"
 import { useLoad } from "@/components/now/use-now"
 import type { NightChange } from "@/lib/matches/night"
 import type { NightPage } from "@/lib/matches/types"
-import { doneBy, names, placeName, planLine, whenWords } from "@/lib/matches/words"
+import { doneBy, placeName, planLine, whenWords, withYou } from "@/lib/matches/words"
 import { cn } from "@/lib/utils"
 import { calendarUrl, getNight, sendDetails, sendNight } from "./api"
 import { MoreSheet, NoteSheet, ServiceSheet, WhereSheet } from "./night-sheets"
@@ -94,7 +94,7 @@ function Night({ first }: { first: NightPage }) {
         <div className="flex items-center gap-3.5">
           <FaceRow match={match} size={52} ring="lamp" />
           <p className="min-w-0 text-[18px] leading-[1.25]">
-            <span className="line-clamp-2">You and {friends.length > 3 ? `${friends.length} friends` : names(friends)}</span>
+            <span className="line-clamp-2">{friends.length > 3 ? `You and ${friends.length} friends` : withYou(friends)}</span>
             {page.episode && <span className="block text-[16px] text-soft">Season {page.episode.season}, episode {page.episode.episode}</span>}
           </p>
         </div>

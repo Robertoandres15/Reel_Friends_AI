@@ -12,6 +12,9 @@ export function names(people: { name: string }[]): string {
   return `${list[0]}, ${list[1]} and ${list.length - 2} others`
 }
 
+/** "You and Maya", "You, Maya and Dev". */
+export const withYou = (friends: { name: string }[], you = "You") => names([{ name: you }, ...friends])
+
 const waitingFor = (match: Match) => match.friends.filter((friend) => friend.answer === "waiting")
 
 /** The line under the title. `lastIn` is whoever just said yes. */

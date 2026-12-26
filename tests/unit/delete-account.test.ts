@@ -40,7 +40,9 @@ afterEach(() => vi.unstubAllEnvs())
 it("leaves no row anywhere that points to them, and everyone else as they were", async () => {
   const [{ id: hers }] = await all<{ id: string }>("select id from lists where user_id = $1 limit 1", [ANA])
   const [{ id: his }] = await all<{ id: string }>("select id from lists where user_id = $1 limit 1", [DEV])
-  await all("insert into friends(user_id, friend_id, status) values ($1, $2, 'accepted'), ($3, $1, 'accepted'), ($2, $3, 'accepted')", [ANA, MAYA, DEV])
+  await all("insert into friends(user_id, friend_id, status) values ($1, $2, 'pending'), ($3, $1, 'pending'), ($2, $3, 'pending')", [ANA, MAYA, DEV])
+  // Accepting adds "became friends" to both people's activity.
+  await all("update friends set status = 'accepted'")
   for (const list of [hers, his]) {
     await all("insert into list_items(list_id, tmdb_id, media_type, title) values ($1, 1, 'tv', 'Fern')", [list])
     for (const person of [ANA, MAYA]) await all("insert into social_signals(user_id, target_type, target_id, signal_type, content) values ($1, 'list', $2, 'comment', 'Hi')", [person, list])
@@ -60,6 +62,7 @@ it("leaves no row anywhere that points to them, and everyone else as they were",
   expect(await count("auth.users")).toBe(2)
   expect(await count("friends")).toBe(1)
   expect(await count("list_items")).toBe(1)
+  expect(await count("feed_activities where activity_type = 'became_friends'")).toBe(2)
   expect(await all("select user_id, target_id from social_signals")).toEqual([{ user_id: MAYA, target_id: his }])
   expect(await all("select title from notifications")).toEqual([{ title: "c" }])
   expect(await count("invites where accepted_at is not null")).toBe(1)
