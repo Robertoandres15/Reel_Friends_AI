@@ -1,13 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
-import { useCallback } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
+import { useCallback, useState } from "react"
 import { Button, focusRing } from "@/components/castd/button"
 import { SmallPoster } from "@/components/castd/small-poster"
 import { MessageState } from "@/components/castd/states"
 import { titleHref } from "@/components/now/api"
 import { useLoad } from "@/components/now/use-now"
+import { SafetySheet } from "@/components/safety/safety-sheet"
 import { loadFriend, type PublicList } from "@/lib/account/load"
 import { createClient } from "@/lib/supabase/client"
 import { cn } from "@/lib/utils"
@@ -17,6 +18,8 @@ import { PersonHeader, nameOf } from "./person-header"
 const SHOWN = 12
 
 export function FriendScreen() {
+  const router = useRouter()
+  const [safety, setSafety] = useState(false)
   const id = useSearchParams().get("id") ?? ""
   const { data: me } = useMe()
   const { state, reload } = useLoad(useCallback(() => loadFriend(createClient(), id), [id]))
@@ -77,8 +80,19 @@ export function FriendScreen() {
           <Button asChild size="sm" className="w-full">
             <Link href="/friends">All friends</Link>
           </Button>
+          <Button look="plain" size="sm" className="mt-1 w-full" onClick={() => setSafety(true)}>
+            Report or block
+          </Button>
         </div>
       </Column>
+      {safety && (
+        <SafetySheet
+          person={{ id: person.id, name: nameOf(person) }}
+          subject={{ kind: "person", id: person.id }}
+          onBlocked={() => router.replace("/friends")}
+          onClose={() => setSafety(false)}
+        />
+      )}
     </AccountPage>
   )
 }

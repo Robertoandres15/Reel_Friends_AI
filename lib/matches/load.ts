@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js"
 import { must, toFriend, type UserRow } from "@/lib/now/load"
 import { findMatches, type SavedRow } from "@/lib/now/queue"
 import { type Friend, type MediaType, type Title, titleKey } from "@/lib/now/types"
+import { blockedWith } from "@/lib/safety/server"
 import { connectedTo, isAhead, type Party, pickParty, stageFor, upcoming } from "./rules"
 import type { Answer, Match, MatchPerson, WatchTime } from "./types"
 
@@ -19,8 +20,8 @@ const ANSWERS: Record<string, Answer> = { accepted: "yes", declined: "no" }
 const keyOf = (row: { media_type: string; tmdb_id: number }) => titleKey(row.media_type, row.tmdb_id)
 
 /** `admin` skips the database rules, which hide other people's votes. Only ever ask about groups `me` belongs in. */
-async function readParties(admin: SupabaseClient, rows: PartyRow[]) {
-  if (rows.length === 0) return { parties: [], people: new Map<string, Friend>(), friendships: [], saved: new Set<string>() }
+async function readParties(admin: SupabaseClient, me: string, rows: PartyRow[]) {
+  if (rows.length === 0) return { parties: [], people: new Map<string, Friend>(), friendships: [], saved: new Set<string>(), blocked: new Set<string>() }
   const ids = rows.map((row) => row.id)
   const [participants, times] = await Promise.all([
     admin.from("watch_party_participants").select("watch_party_id, user_id, status, created_at").in("watch_party_id", ids).order("created_at").order("id")
@@ -29,7 +30,8 @@ async function readParties(admin: SupabaseClient, rows: PartyRow[]) {
       .then(must<{ id: string; watch_party_id: string; starts_at: string; suggested_by: string }[]>),
   ])
   const members = [...new Set(participants.map((row) => row.user_id))]
-  const [votes, people, friendships, lists] = await Promise.all([
+  const [blocked, votes, people, friendships, lists] = await Promise.all([
+    blockedWith(admin, me),
     times.length
       ? admin.from("watch_time_votes").select("watch_time_id, user_id").in("watch_time_id", times.map((time) => time.id))
           .then(must<{ watch_time_id: string; user_id: string }[]>)
@@ -62,6 +64,8 @@ async function readParties(admin: SupabaseClient, rows: PartyRow[]) {
     parties,
     people: new Map(people.map((person) => [person.id, toFriend(person)])),
     friendships,
+    /** A mutual friend can put both of us in one group. Neither sees the other there. */
+    blocked,
     /** "user/movie-550" for every public wishlist save. */
     saved: new Set(items.map((item) => `${owner.get(item.list_id)}/${keyOf(item)}`)),
   }
@@ -69,9 +73,9 @@ async function readParties(admin: SupabaseClient, rows: PartyRow[]) {
 
 type Read = Awaited<ReturnType<typeof readParties>>
 
-function viewOf(party: FullParty, { people, friendships, saved }: Omit<Read, "parties">, me: Friend, title: Title, myFriends: string[] = []): Match {
+function viewOf(party: FullParty, { people, friendships, saved, blocked }: Omit<Read, "parties">, me: Friend, title: Title, myFriends: string[] = []): Match {
   const links = [...friendships, ...myFriends.map((id) => ({ user_id: me.id, friend_id: id }))]
-  const circle = connectedTo(me.id, party.participants.map((person) => person.user_id), links)
+  const circle = connectedTo(me.id, party.participants.map((person) => person.user_id).filter((id) => !blocked.has(id)), links)
   const mine = party.participants.find((person) => person.user_id === me.id)
   const everyone: MatchPerson[] = party.participants.flatMap((row) => {
     const person = people.get(row.user_id)
@@ -113,7 +117,7 @@ export async function loadMatches(admin: SupabaseClient, { me, friends, rows, hi
     pairs.length ? admin.from("watch_parties").select(PARTY).in("tmdb_id", pairs.map((pair) => pair.tmdbId)).then(must<PartyRow[]>) : [],
   ])
   const unique = [...new Map(found.flat().filter((row) => row.status !== "completed").map((row) => [row.id, row])).values()]
-  const read = await readParties(admin, unique)
+  const read = await readParties(admin, me.id, unique)
   const byKey = new Map<string, FullParty[]>()
   for (const party of read.parties) byKey.set(keyOf(party), [...(byKey.get(keyOf(party)) ?? []), party])
 
@@ -147,7 +151,7 @@ export const shownMatches = (matches: Match[]) => matches.filter((match) => matc
 /** One group, for live updates. Null unless `me` is in it. */
 export async function loadMatch(admin: SupabaseClient, me: string, partyId: string): Promise<Match | null> {
   const rows = must<PartyRow[]>(await admin.from("watch_parties").select(PARTY).eq("id", partyId))
-  const read = await readParties(admin, rows)
+  const read = await readParties(admin, me, rows)
   const party = read.parties[0]
   const myself = read.people.get(me)
   if (!party || !myself || !party.participants.some((person) => person.user_id === me)) return null

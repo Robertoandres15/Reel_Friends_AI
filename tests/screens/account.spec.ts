@@ -73,8 +73,7 @@ async function start(page: Page, path: string, { long, empty, iphone = true, sig
     if (url.pathname === "/api/notifications")
       return route.fulfill({ json: { notifications: empty ? [] : url.searchParams.get("page") === "2" ? [notice("n5", "list_like", "Older one", "Maya Okafor liked your list.", { read: true })] : notices.map((each) => (long ? { ...each, title: LONG, message: LONG } : each)), hasMore: !empty && url.searchParams.get("page") === "1" } })
     if (url.pathname === "/api/upload/avatar") return route.fulfill({ json: { url: "/__sample/av_maya.jpg" } })
-    if (url.pathname.endsWith("create-payment-intent")) return route.fulfill({ json: { paymentIntentId: "pi_test" } })
-    if (url.pathname.endsWith("confirm-payment")) return route.fulfill({ json: { subscription: { expires_at: "2027-12-25T12:00:00Z" } } })
+    if (url.pathname === "/api/safety/block" && route.request().method() === "GET") return route.fulfill({ json: { people: empty ? [] : [{ id: people[0].id, name: long ? LONG : "Dev Patel", photo: null }] } })
     return route.fulfill({ json: { ok: true, code: "abc" } })
   })
   // The sign-in service. The stand-in server only answers "who am I".
@@ -133,6 +132,18 @@ test.describe("friend profile", () => {
     await settle(page)
     await shot(page, "friend")
   })
+  test("can be blocked from their profile", async ({ page }) => {
+    const server = await start(page, `/friends/profile?id=${MAYA}`)
+    await page.getByRole("button", { name: "Report or block" }).scrollIntoViewIfNeeded()
+    await shot(page, "friend-safety")
+    await page.getByRole("button", { name: "Report or block" }).click()
+    await expect(page.getByRole("button", { name: "Report this person" })).toBeVisible()
+    await shot(page, "safety-menu")
+    await page.getByRole("button", { name: "Block Maya Okafor" }).click()
+    await page.getByRole("button", { name: "Block", exact: true }).click()
+    await page.waitForURL("**/friends")
+    expect(sentTo(server, "/api/safety/block")).toEqual([{ method: "POST", path: "/api/safety/block", body: { person: MAYA } }])
+  })
   test("someone who isn't a friend stays closed", async ({ page }) => {
     await start(page, `/friends/profile?id=${MAYA}`, { friends: false })
     await expect(page.getByRole("heading", { name: "Not on your friends list" })).toBeVisible()
@@ -153,6 +164,13 @@ test.describe("friends", () => {
     await page.getByRole("button", { name: "Decline Priya Nair" }).click()
     await expect(page.getByRole("button", { name: "Decline Priya Nair" })).toHaveCount(0)
     expect(sentTo(server, "/api/friends/respond")[1].body).toEqual({ friendshipId: "r1", action: "decline" })
+    await expect(page.getByText("Declined Priya Nair.")).toBeVisible()
+    await shot(page, "friends-declined")
+    await page.getByRole("button", { name: "Report or block" }).click()
+    await page.getByRole("button", { name: "Block Priya Nair" }).click()
+    await page.getByRole("button", { name: "Block", exact: true }).click()
+    await expect(page.getByText("Declined Priya Nair.")).toHaveCount(0)
+    expect(sentTo(server, "/api/safety/block")[0].body).toEqual({ person: "00000000-0000-4000-8000-000000000020" })
   })
   test("finds people and asks them", async ({ page }) => {
     const server = await start(page, "/friends")
@@ -212,7 +230,7 @@ test.describe("settings", () => {
   test("opens sections, and hides what never worked", async ({ page }) => {
     await start(page, "/settings")
     await expect(page.getByText("Signed in as you@castd.test")).toBeVisible()
-    for (const gone of ["Muted", "Blocked", "Dark", "Deactivate", "Export"]) await expect(page.getByText(gone)).toHaveCount(0)
+    for (const gone of ["Muted", "Dark", "Deactivate", "Export"]) await expect(page.getByText(gone)).toHaveCount(0)
     await shot(page, "settings")
     await page.getByRole("link", { name: "What you watch" }).click()
     await expect(page.getByRole("heading", { name: "What you watch" })).toBeVisible()
@@ -315,13 +333,24 @@ test.describe("settings", () => {
     await expect(page.getByRole("link", { name: "Forgot your password?" })).toBeInViewport()
     await shot(page, "delete-small")
   })
-  test("ad-free works as before", async ({ page }) => {
-    const server = await start(page, "/settings?section=ad-free")
-    await shot(page, "settings-adfree")
-    await page.getByRole("button", { name: "Subscribe for" }).click()
-    await page.getByRole("button", { name: "Subscribe now" }).click()
-    await expect(page.getByText("You’re ad-free")).toBeVisible()
-    expect(sentTo(server, "/api/subscription/confirm-payment")[0].body).toEqual({ paymentIntentId: "pi_test" })
+  test("offers no subscription, even at its old address, and credits TMDB", async ({ page }) => {
+    await start(page, "/settings?section=ad-free")
+    await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible()
+    await expect(page.getByText(/ad-free|subscribe/i)).toHaveCount(0)
+    await expect(page.getByText(/not endorsed or certified by TMDB/)).toBeVisible()
+  })
+  test("shows who I blocked, and unblocks them", async ({ page }) => {
+    const server = await start(page, "/settings?section=blocked")
+    await expect(page.getByText("Dev Patel")).toBeVisible()
+    await shot(page, "settings-blocked")
+    server.broken = true
+    await page.getByRole("button", { name: "Unblock Dev Patel" }).click()
+    await expect(page.getByText("That didn’t go through for Dev Patel. Try again.")).toBeVisible()
+    server.broken = false
+    await page.getByRole("button", { name: "Unblock Dev Patel" }).click()
+    await expect(page.getByText(/Dev Patel is unblocked/)).toBeVisible()
+    await expect(page.getByText(/You haven’t blocked anyone/)).toBeVisible()
+    expect(sentTo(server, "/api/safety/block").at(-1)).toMatchObject({ method: "DELETE", body: { person: "00000000-0000-4000-8000-000000000010" } })
   })
   test("signs out", async ({ page }) => {
     const server = await start(page, "/settings")

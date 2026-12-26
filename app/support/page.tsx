@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Stage } from "@/components/castd/artwork"
 import { textLink } from "@/components/castd/button"
+import { TmdbCredit } from "@/components/castd/tmdb-credit"
 import { TopButtons } from "@/components/castd/top-buttons"
 import { HOUSE_ART } from "@/components/now/house"
 import { SUPPORT_EMAIL } from "@/lib/config"
@@ -22,6 +23,10 @@ const faqs = [
   {
     q: "How do mutual matches work?",
     a: "When you and a friend both save the same movie or show, it becomes a match. When everyone in it says yes, you can pick a time together.",
+  },
+  {
+    q: "How do I report or block someone?",
+    a: "Open their profile, their list or their comment and choose Report or block. Blocking ends the friendship and hides you from each other. To undo it, go to Settings, then Blocked people.",
   },
   {
     q: "How do I reset my password?",
@@ -59,6 +64,7 @@ export default function SupportPage() {
             </Link>
           ))}
         </nav>
+        <TmdbCredit className="pt-3" />
       </main>
     </Stage>
   )

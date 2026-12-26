@@ -9,6 +9,7 @@ import { useOnline } from "@/components/castd/states"
 import { useInvite } from "@/components/invites/use-invite"
 import { call } from "@/components/now/api"
 import { useLoad } from "@/components/now/use-now"
+import { SafetySheet } from "@/components/safety/safety-sheet"
 import type { PersonRow } from "@/lib/account/load"
 import { cn } from "@/lib/utils"
 import { AccountPage, AccountWaiting, Column, Heading, Section, useMe } from "./page-parts"
@@ -46,9 +47,12 @@ function Friends({ start, onAnswered }: { start: Awaited<ReturnType<typeof loadF
   const [problem, setProblem] = useState<string | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
   const search = useSearch()
+  const [declined, setDeclined] = useState<PersonRow | null>(null)
+  const [safety, setSafety] = useState(false)
 
   const answer = async (request: Request, action: "accept" | "decline") => {
     setProblem(null)
+    setDeclined(null)
     setBusy(request.id)
     try {
       await call("/api/friends/respond", "POST", { friendshipId: request.id, action })
@@ -56,6 +60,7 @@ function Friends({ start, onAnswered }: { start: Awaited<ReturnType<typeof loadF
         requests: now.requests.filter(({ id }) => id !== request.id),
         friends: action === "accept" ? [{ id: request.id, friend: request.user }, ...now.friends] : now.friends,
       }))
+      if (action === "decline") setDeclined(request.user)
       search.mark(request.user.id, action === "accept" ? "friends" : "none")
       onAnswered()
     } catch {
@@ -114,6 +119,14 @@ function Friends({ start, onAnswered }: { start: Awaited<ReturnType<typeof loadF
       <p role="alert" className="py-2 text-[17px] font-medium empty:hidden">
         {problem}
       </p>
+      {declined && (
+        <div role="status" className="flex items-center gap-2 text-[17px] font-medium">
+          <span className="min-w-0 truncate">Declined {nameOf(declined)}.</span>
+          <Button look="plain" size="sm" className="flex-none px-2.5" onClick={() => setSafety(true)}>
+            Report or block
+          </Button>
+        </div>
+      )}
       {search.ready ? (
         <div className="flex-1 pt-3">
           <ul>
@@ -166,6 +179,17 @@ function Friends({ start, onAnswered }: { start: Awaited<ReturnType<typeof loadF
         </Button>
       </div>
       {sheet}
+      {declined && safety && (
+        <SafetySheet
+          person={{ id: declined.id, name: nameOf(declined) }}
+          subject={{ kind: "person", id: declined.id }}
+          onBlocked={() => {
+            setSafety(false)
+            setDeclined(null)
+          }}
+          onClose={() => setSafety(false)}
+        />
+      )}
     </Column>
   )
 }

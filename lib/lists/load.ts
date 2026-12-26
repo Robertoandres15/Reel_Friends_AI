@@ -1,6 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js"
 import { acceptedFriendIds, must, toFriend, type UserRow } from "@/lib/now/load"
 import { type Friend, type MediaType, titleKey } from "@/lib/now/types"
+import { blockedWith } from "@/lib/safety/server"
+import { requireAdminClient } from "@/lib/supabase/admin"
 import type { ListCard, ListInfo, ListItem, ListPage, ListType } from "./types"
 
 const POSTERS = 12
@@ -35,8 +37,9 @@ async function everyRow<T>(read: (from: number, to: number) => Answer): Promise<
 }
 
 /** Items (newest first), likes and comments (oldest first) for these lists. The only place they are counted. */
-async function contents(db: SupabaseClient, listIds: string[]) {
-  const [items, signals] = await Promise.all([
+async function contents(db: SupabaseClient, me: string, listIds: string[]) {
+  const [blocked, items, everySignal] = await Promise.all([
+    blockedWith(requireAdminClient(), me),
     everyRow<ItemRow>((from, to) =>
       db
         .from("list_items")
@@ -56,6 +59,8 @@ async function contents(db: SupabaseClient, listIds: string[]) {
         .range(from, to),
     ),
   ])
+  // Someone I blocked, or who blocked me, isn't shown or counted.
+  const signals = everySignal.filter((signal) => !blocked.has(signal.user_id))
   items.sort((a, b) => (b.added_at ?? "").localeCompare(a.added_at ?? ""))
   signals.sort((a, b) => a.created_at.localeCompare(b.created_at))
   return (listId: string) => {
@@ -94,7 +99,7 @@ const toItem = (row: ItemRow): ListItem => ({
 export async function loadLists(db: SupabaseClient, me: string): Promise<ListCard[]> {
   const rows = must<ListRow[]>(await db.from("lists").select(LIST).eq("user_id", me).order("created_at").order("id"))
   if (rows.length === 0) return []
-  const inside = await contents(db, rows.map((row) => row.id))
+  const inside = await contents(db, me, rows.map((row) => row.id))
   const full = rows.map((row) => ({ row, ...inside(row.id) }))
   const people = await readPeople(db, full.flatMap(({ comments }) => comments.slice(-1).map((comment) => comment.user_id)))
   const cards = full.map(({ row, items, likers, comments }): ListCard => {
@@ -112,18 +117,20 @@ export async function loadLists(db: SupabaseClient, me: string): Promise<ListCar
   return [...cards.filter((card) => card.type === "wishlist"), ...cards.filter((card) => card.type !== "wishlist")]
 }
 
-/** The list, if I may open it: mine, or anyone's public one. */
+/** The list, if I may open it: mine, or anyone's public one unless one of us blocked the other. */
 export async function openableList(db: SupabaseClient, me: string, listId: string): Promise<ListRow | null> {
   const [row] = must<ListRow[]>(await db.from("lists").select(LIST).eq("id", listId))
   // Private lists are for their owner only.
-  return row && (row.user_id === me || row.is_public !== false) ? row : null
+  if (!row || row.user_id === me) return row ?? null
+  if (row.is_public === false) return null
+  return (await blockedWith(requireAdminClient(), me)).has(row.user_id) ? null : row
 }
 
 export async function loadList(db: SupabaseClient, me: string, listId: string): Promise<ListPage | null> {
   const row = await openableList(db, me, listId)
   if (!row) return null
   const mine = row.user_id === me
-  const [inside, friendIds] = await Promise.all([contents(db, [listId]), mine ? acceptedFriendIds(db, me) : []])
+  const [inside, friendIds] = await Promise.all([contents(db, me, [listId]), mine ? acceptedFriendIds(db, me) : []])
   const { items, likers, comments } = inside(listId)
   const people = await readPeople(db, [row.user_id, ...likers, ...comments.map((comment) => comment.user_id), ...friendIds])
   const known = (ids: string[]) => ids.flatMap((id) => people.get(id) ?? [])
@@ -139,7 +146,7 @@ export async function loadList(db: SupabaseClient, me: string, listId: string): 
     likedBy: known(likers),
     comments: comments.flatMap((comment) => {
       const person = people.get(comment.user_id)
-      return person ? [{ id: comment.id, person, text: comment.content!.trim(), at: comment.created_at, canDelete: mine || comment.user_id === me }] : []
+      return person ? [{ id: comment.id, person, text: comment.content!.trim(), at: comment.created_at, mine: comment.user_id === me, canDelete: mine || comment.user_id === me }] : []
     }),
     friends: known(friendIds).sort((a, b) => a.name.localeCompare(b.name)),
   }

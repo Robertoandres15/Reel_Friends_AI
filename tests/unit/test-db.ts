@@ -16,6 +16,7 @@ export async function testDb() {
   await pg.exec(migration("20261225000200_match_times.sql"))
   await pg.exec(migration("20261225000300_invites.sql"))
   await pg.exec(migration("20261225000400_night_details.sql"))
+  await pg.exec(migration("20261226000500_report_and_block.sql"))
   return { pg, db: client(pg) }
 }
 
