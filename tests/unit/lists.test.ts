@@ -35,7 +35,8 @@ describe("lists", () => {
 
   /** The test database rounds to milliseconds, so rows made together need clear times. */
   const spread = () =>
-    test.pg.exec(`update list_items set added_at = '2026-01-01'::timestamptz + tmdb_id * interval '1 minute';
+    test.pg.exec(`update lists l set created_at = '2026-01-01'::timestamptz + o.n * interval '1 minute' from (select id, row_number() over (order by created_at, ctid) n from lists) o where o.id = l.id;
+      update list_items set added_at = '2026-01-01'::timestamptz + tmdb_id * interval '1 minute';
       update social_signals s set created_at = '2026-01-01'::timestamptz + o.n * interval '1 minute' from (select id, row_number() over (order by created_at, ctid) n from social_signals) o where o.id = s.id`)
 
   beforeAll(async () => {
