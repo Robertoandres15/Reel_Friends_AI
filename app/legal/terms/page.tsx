@@ -2,7 +2,7 @@ import { LegalPage } from "@/components/legal/legal-page"
 
 export default function TermsOfServicePage() {
   return (
-    <LegalPage title="Terms of Service" dates={["Effective Date: [Insert Date]", "Last Updated: [Insert Date]"]}>
+    <LegalPage title="Terms of Service" dates={["Effective Date: 12/26/2026", "Last Updated: 12/26/2026"]}>
 <p>
               Welcome to Castd ("App"), operated by Witty Stickers LLC ("we,"
               "us," or "our"). By accessing or using Castd, you agree to these

@@ -3,7 +3,7 @@ import { SUPPORT_EMAIL } from "@/lib/config"
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage title="Privacy Policy" dates={["Effective Date: 9/1/2025", "Last Updated: 9/1/2025"]}>
+    <LegalPage title="Privacy Policy" dates={["Effective Date: 9/1/2025", "Last Updated: 12/26/2026"]}>
 <p>
               This Privacy Policy explains how Castd ("we," "us," "our")
               collects, uses, and protects your information when you use our
